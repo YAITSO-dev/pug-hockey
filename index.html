@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4efe4">
 <title>Pug Hockey</title>
-<meta name="claude:search" content="Pug Hockey: a mobile air hockey game where pugs play one-on-one against bots. ELO ratings, a live leaderboard where bots keep playing each other, a nickname filter and seventeen interface languages: English, Russian, Simplified Chinese, Spanish, German, French, Portuguese, Polish, Esperanto, Ukrainian, Turkish, Japanese, Korean, Italian, Indonesian, Kazakh and Hindi.">
+<meta name="claude:search" content="Pug Hockey: a mobile air hockey game where pugs play one-on-one against bots or online opponents. ELO ratings, a live leaderboard where bots keep playing each other, a calm practice mode, friendly emotes in online matches, a What’s new window, links to the author’s other games, and twenty-three interface languages including English, Russian, Chinese, Spanish, German, French, Portuguese, Arabic, Dutch, Vietnamese, Thai, Czech and Romanian.">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 input{user-select:text;-webkit-user-select:text}
@@ -131,7 +131,6 @@ button{touch-action:manipulation}
   .rcol .big{padding:12px;font-size:17px}
   .rcol .sec{padding:10px}
   .rcol .hint{max-width:none;margin:8px 0 0;font-size:11px;line-height:1.4}
-  .rcol .ver{display:none}
 }
 /* animation pass: soft screen fades, press feedback, pug squash, play shine */
 .scr:not(.hid),.modal:not(.hid){animation:fadeIn .3s ease backwards}
@@ -153,6 +152,56 @@ button{touch-action:manipulation}
   .box .sec{padding:10px}
   #eE{font-size:13px;margin-top:6px}
 }
+/* ===== v1.2 ===== */
+/* пары кнопок в меню: Онлайн | Тренировка, Таблица | Настройки */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:12px auto 0}
+.pair .sec{margin:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 6px;min-height:52px;font-size:15px;line-height:1.15}
+.lb{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0}
+.lb>span{min-width:0;overflow-wrap:anywhere}
+.ic{font-style:normal;font-size:18px;line-height:1;flex:0 0 auto}
+#onS{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;opacity:.8}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1f7a45;box-shadow:0 0 0 0 rgba(31,122,69,.5);animation:ping 2s ease-out infinite}
+@keyframes ping{70%,100%{box-shadow:0 0 0 7px rgba(31,122,69,0)}}
+/* подвал меню: версия · что нового · наши проекты */
+.ver{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.lnk{padding:8px 6px;background:none;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.lnk:before{content:"·";display:inline-block;margin-right:10px;text-decoration:none}
+.lnk:active{opacity:.6}
+/* окна «Что нового» и «Наши проекты» */
+.nbox{width:min(90vw,400px);text-align:start}
+.nbox h2{text-align:center;font-size:26px;margin-bottom:8px}
+.nlist{list-style:none;padding:0;margin:0}
+.nlist li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px dashed rgba(29,29,27,.28);font-size:14px;line-height:1.4;animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards}
+.nlist li:first-child{border-top:0}
+.nlist i{font-style:normal;font-size:20px;line-height:1.2;flex:0 0 auto}
+.nlist span{min-width:0;overflow-wrap:anywhere}
+.nbox .big{margin-top:12px}
+.proj{display:flex;align-items:center;gap:12px;padding:10px;margin-top:10px;border:1.5px solid #1d1d1b;border-radius:8px;background:#fff;color:inherit;text-decoration:none;transition:transform .12s ease}
+.proj:active{transform:scale(.97)}
+.proj img{width:60px;height:60px;border-radius:14px;border:1.5px solid #1d1d1b;object-fit:cover;flex:0 0 auto}
+.pi{flex:1;min-width:0}
+.proj b{display:block;font-size:16px;line-height:1.2}
+.proj small{display:block;font-size:12px;opacity:.7;margin-top:2px}
+.proj em{display:block;font-style:normal;font-size:11px;font-weight:800;color:#c8102e;margin-top:3px}
+.proj .go{font-size:24px;opacity:.45;flex:0 0 auto}
+html[dir=rtl] .proj .go{transform:scaleX(-1)}
+/* эмодзи в онлайн-матче */
+#emo{display:none;flex:0 0 auto;padding:5px 8px;border:1.5px solid #1d1d1b;border-radius:6px;background:#fffdf7;font-size:18px;line-height:1.25}
+body.game.online #emo{display:block}
+#emoBar{position:fixed;z-index:7;top:calc(env(safe-area-inset-top,0px) + 58px);right:calc(8px + env(safe-area-inset-right,0px));display:flex;gap:6px;padding:6px;background:#fffdf7;border:2px solid #1d1d1b;border-radius:10px;box-shadow:3px 3px 0 #1d1d1b;animation:bounceIn .28s}
+#emoBar button{width:44px;height:44px;font-size:26px;line-height:1;border-radius:8px;background:#f4efe4;transition:transform .12s ease}
+#emoBar button:active{transform:scale(.88)}
+#hud{direction:ltr}
+@media (orientation:portrait){#emo{padding:4px 6px;font-size:16px}}
+@media (orientation:landscape) and (max-height:520px){
+  .rcol .pair{max-width:none;margin:8px 0 0;gap:8px}
+  .rcol .pair .sec{padding:8px 6px;min-height:0;font-size:14px}
+  .rcol .ver{margin:2px 0 0}
+  .rcol .lnk{padding:4px 6px}
+  .nbox h2{font-size:22px}
+  .nlist li{padding:6px 0;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.dot,.nlist li,#emoBar{animation:none}}
 </style>
 </head>
 <body>
@@ -174,11 +223,16 @@ button{touch-action:manipulation}
     </div>
   </div>
   <button id="play" class="big" data-t="play"></button>
-  <button id="toOnline" class="sec"></button>
-  <button id="toBoard" class="sec" data-t="board"></button>
-  <button id="toSets" class="sec" data-t="settings"></button>
+  <div class="pair">
+    <button id="toOnline" class="sec"><span class="lb"><i class="ic">🌐</i><span id="onT"></span></span><small id="onS" class="hid"><i class="dot"></i><span id="onN"></span></small></button>
+    <button id="toZen" class="sec"><span class="lb"><i class="ic">🧘</i><span data-t="zen"></span></span></button>
+  </div>
+  <div class="pair">
+    <button id="toBoard" class="sec"><span class="lb"><i class="ic">🏆</i><span data-t="board"></span></span></button>
+    <button id="toSets" class="sec"><span class="lb"><i class="ic">⚙️</i><span data-t="settings"></span></span></button>
+  </div>
   <p class="hint" data-t="hint"></p>
-  <p class="ver">v1.1.1</p>
+  <p class="ver"><span id="verN"></span><button id="toNew" class="lnk" data-t="newL"></button><button id="toProj" class="lnk" data-t="projL"></button></p>
   </div>
 </div>
 <div id="board" class="scr hid">
@@ -187,7 +241,8 @@ button{touch-action:manipulation}
   <h3 data-t="feedH"></h3>
   <div id="feed" class="feed"></div>
 </div>
-<div id="hud"><div id="hMe" class="hl"></div><div class="hc"><div id="hTime"></div><div id="hScore"></div></div><div id="hOpp" class="hr"></div><button id="pz" data-t="pause"></button></div>
+<div id="hud"><div id="hMe" class="hl"></div><div class="hc"><div id="hTime"></div><div id="hScore"></div></div><div id="hOpp" class="hr"></div><button id="emo">🙂</button><button id="pz" data-t="pause"></button></div>
+<div id="emoBar" class="hid"><button data-e="0">👋</button><button data-e="1">🙂</button><button data-e="2">👍</button><button data-e="3">😮</button><button data-e="4">🐾</button></div>
 <div id="sets" class="scr hid"><div class="bh"><button id="backS" class="mini" data-t="back"></button><h2 data-t="settings"></h2></div><div class="card"><div class="lbl" data-t="language"></div><div id="setLangs"></div></div><div class="card"><div class="lbl" data-t="diff"></div><div class="seg" data-s="d"><button data-v="kids" data-t="dKids"></button><button data-v="easy" data-t="dEasy"></button><button data-v="normal" data-t="dNormal"></button><button data-v="hard" data-t="dHard"></button></div><div class="lbl" data-t="len"></div><div class="seg" data-s="m"><button data-v="60"></button><button data-v="120"></button><button data-v="180"></button></div><div class="lbl" data-t="paddle"></div><div class="seg" data-s="big"><button data-v="0" data-t="pNorm"></button><button data-v="1" data-t="pBig"></button></div><div class="lbl" data-t="snd"></div><div class="seg" data-s="snd"><button data-v="1" data-t="sOn"></button><button data-v="0" data-t="sOff"></button></div></div><button id="reset" class="sec" data-t="reset"></button><p class="hint" data-t="resetHint"></p></div>
 <canvas id="c"></canvas>
 <div id="ov"></div>
@@ -196,12 +251,17 @@ button{touch-action:manipulation}
 <div id="pause" class="modal hid"><div class="box"><h2 data-t="pause"></h2><button id="resume" class="big" data-t="resume"></button><button id="surr" class="sec" data-t="surr"></button></div></div>
 <div id="end" class="modal hid"><div class="box"><h2 id="eT"></h2><p id="esub" class="esub"></p><div id="eS" class="sc"></div><div id="eE"></div><button id="again" class="big late" data-t="again"></button><button id="home" class="sec late" data-t="home"></button></div></div>
 <div id="passM" class="modal hid"><div class="box"><h2 data-t="passT"></h2><p class="esub" data-t="passH"></p><div class="row" style="margin-top:10px"><input id="passIn" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></div><div id="passErr" class="err"></div><button id="passOk" class="big" data-t="ok"></button><button id="passCancel" class="sec" data-t="cancel"></button></div></div>
+<div id="whatM" class="modal hid"><div class="box nbox"><h2 id="whatH"></h2><ul id="whatList" class="nlist"></ul><button id="whatOk" class="big" data-t="got"></button></div></div>
+<div id="projM" class="modal hid"><div class="box nbox"><h2 data-t="projT"></h2>
+  <a class="proj" href="https://www.rustore.ru/catalog/app/com.justiktap.app" target="_blank" rel="noopener noreferrer"><img src="data:image/jpeg;base64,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" width="60" height="60" alt=""><span class="pi"><b>Юстик: тапалка</b><small data-t="pj1"></small><em>RuStore</em></span><span class="go" aria-hidden="true">›</span></a>
+  <a class="proj" href="https://www.rustore.ru/catalog/app/com.justikmur.app" target="_blank" rel="noopener noreferrer"><img src="data:image/jpeg;base64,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" width="60" height="60" alt=""><span class="pi"><b>Юстик в Мурманске</b><small data-t="pj2"></small><em>RuStore</em></span><span class="go" aria-hidden="true">›</span></a>
+  <button id="projOk" class="sec" data-t="back"></button></div></div>
 <div id="rot" data-t="rot"></div>
 <script>
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const W=1000,H=560,PR=16,GH=180,GY1=(H-GH)/2,GY2=(H+GH)/2,BN=.92,FR=.7,MAXV=1500;
-const LANGS={ru:'Русский',en:'English',zh:'简体中文',es:'Español',de:'Deutsch',fr:'Français',pt:'Português',pl:'Polski',eo:'Esperanto',uk:'Українська',tr:'Türkçe',ja:'日本語',ko:'한국어',it:'Italiano',id:'Bahasa Indonesia',kk:'Қазақша',hi:'हिन्दी'};
+const LANGS={ru:'Русский',en:'English',zh:'简体中文',es:'Español',de:'Deutsch',fr:'Français',pt:'Português',pl:'Polski',eo:'Esperanto',uk:'Українська',tr:'Türkçe',ja:'日本語',ko:'한국어',it:'Italiano',id:'Bahasa Indonesia',kk:'Қазақша',hi:'हिन्दी',ar:'العربية',nl:'Nederlands',vi:'Tiếng Việt',th:'ไทย',cs:'Čeština',ro:'Română'};
 const NAMES={
 ru:['Бублик','Тяпа','Пончик','Ракета','Граф','Барон'],
 en:['Bublik','Tyapa','Ponchik','Rocket','Count','Baron'],
@@ -219,6 +279,12 @@ NAMES.it=['Ciambella','Tjapa','Bomboloncino','Razzo','Conte','Barone','Cornetto'
 NAMES.id=['Donat','Tyapa','Bakpao','Roket','Bangsawan','Baron','Sosis','Roti','Pisang','Martabak','Kue','Brownies'];
 NAMES.kk=['Баурсақ','Тяпа','Шелпек','Зымыран','Граф','Барон','Шұжық','Тоқаш','Құймақ','Кәмпит','Қаймақ','Бәлиш'];
 NAMES.hi=['डोनट','टायपा','समोसा','रॉकेट','काउंट','बैरन','जलेबी','लड्डू','पकौड़ा','बर्फी','रसगुल्ला','गुलाब जामुन'];
+NAMES.ar=['كعكة','تيابا','دونات','صاروخ','كونت','بارون','نقانق','خبز','بسكويت','كنافة','قطايف','لقيمات'];
+NAMES.nl=['Krakeling','Tyapa','Oliebol','Raket','Graaf','Baron','Worstje','Broodje','Koekje','Stroopwafel','Poffertje','Pannenkoek'];
+NAMES.vi=['Bánh quẩy','Tyapa','Bánh rán','Tên lửa','Bá tước','Nam tước','Xúc xích','Bánh mì','Bánh bao','Bánh flan','Bánh cuốn','Bánh bèo'];
+NAMES.th=['โดนัท','เทียปา','ปาท่องโก๋','จรวด','เคานต์','บารอน','ไส้กรอก','ขนมปัง','เปี๊ยะ','ทองหยิบ','ขนมครก','โรตี'];
+NAMES.cs=['Preclík','Tyapa','Kobliha','Raketa','Hrabě','Baron','Párek','Rohlík','Koláček','Bábovka','Palačinka','Trdelník'];
+NAMES.ro=['Covrig','Tyapa','Gogoașă','Rachetă','Conte','Baron','Cârnat','Pâinică','Biscuit','Cornuleț','Clătită','Papanași'];
 const T={
 ru:{title:'МОПСОВЫЙ<br>ХОККЕЙ',sub:'Один на один с ботами',nick:'Ник',ok:'OK',elo:'ELO',rank:'Место',games:'Матчи',wl:'В / П',play:'Играть',board:'Таблица лидеров',hint:'Синие ворота твои, бей в красные. Двигай мопса пальцем по своей половине.<br>Рейтинг и ники сохраняются только на этом телефоне.',back:'Назад',boardT:'Таблица',live:'обновляется',feedH:'Последние матчи',noFeed:'Матчей пока нет.',pause:'Пауза',resume:'Продолжить',surr:'Сдаться',again:'Ещё матч',home:'В меню',you:'Ты',ot:'ОВЕРТАЙМ',go:'ГО!',goal:'ГОЛ!',conc:'Пропущено',win:'Победа',lose:'Поражение',draw:'Ничья',rating:'Рейтинг',opp:'Соперник',rot:'Поверни телефон боком',min2:'Минимум 2 символа',badNick:'Ник не подходит, выбери другой.',botNick:'Так зовут бота, выбери другое имя.',def:'Игрок',wins:['победа','победы','побед'],losses:['поражение','поражения','поражений'],fBot:'{a} обыграл {b}',fWin:'Ты обыграл {b} {s}',fLose:'Ты проиграл {b} {s}',fDraw:'Ничья с {b} {s}'},
 en:{title:'PUG<br>HOCKEY',sub:'One on one against bots',nick:'Nickname',ok:'OK',elo:'ELO',rank:'Rank',games:'Games',wl:'W / L',play:'Play',board:'Leaderboard',hint:'Blue goal is yours, shoot into the red one. Drag your pug with your finger on your half.<br>Ratings and nicknames are saved on this phone only.',back:'Back',boardT:'Leaderboard',live:'live',feedH:'Recent matches',noFeed:'No matches yet.',pause:'Pause',resume:'Resume',surr:'Forfeit',again:'Play again',home:'Menu',you:'You',ot:'OVERTIME',go:'GO!',goal:'GOAL!',conc:'Conceded',win:'Victory',lose:'Defeat',draw:'Draw',rating:'Rating',opp:'Opponent',rot:'Turn your phone sideways',min2:'At least 2 characters',badNick:'That nickname is not allowed.',botNick:'That is a bot name, pick another.',def:'Player',wins:['win','wins'],losses:['loss','losses'],fBot:'{a} beat {b}',fWin:'You beat {b} {s}',fLose:'You lost to {b} {s}',fDraw:'Draw with {b} {s}'},
@@ -240,6 +306,66 @@ for(const l in TA)Object.assign(T[l],TA[l]);
 for(const l in TS)Object.assign(T[l],TS[l]);
 const TON={ru:{online:'Онлайн',srchT:'Поиск соперника',srch:'Ищем игрока...',found:'Соперник найден!',notFound:'Соперник не найден — игра с ботом',cancel:'Отмена',sec:'сек',oppName:'Соперник',oppSub:'Соперник вышел. Победа!',connErr:'Нет связи с сервером',incompat:'Версия игры несовместима с сервером',surrSure:'Точно сдаться? Нажми ещё раз',passT:'Нужен пароль',passH:'Введи пароль для этого ника',passErr:'Неверный пароль',rep:'ПОВТОР ЛУЧШЕГО МОМЕНТА',repSkip:'Нажми, чтобы пропустить'},en:{online:'Online',srchT:'Finding opponent',srch:'Looking for a player...',found:'Opponent found!',notFound:'No opponent found — playing a bot',cancel:'Cancel',sec:'sec',oppName:'Opponent',oppSub:'Opponent left. You win!',connErr:'No connection to server',incompat:'Game version is incompatible with server',surrSure:'Sure to forfeit? Tap again',passT:'Password required',passH:'Enter password for this nickname',passErr:'Wrong password',rep:'BEST MOMENT REPLAY',repSkip:'Tap to skip'}};
 for(const l in TON)Object.assign(T[l],TON[l]);
+// ===== v1.2: переводы =====
+// TX — новые строки 1.2 для всех языков + строки онлайна для тех языков, где их раньше не было (там показывался английский)
+const TX={
+ru:{zen:'Тренировка',onl:'В сети: {n}',onl0:'Сервер на связи',newL:'Что нового',newT:'Что нового в {v}',n1:'Тренировка — спокойная игра без таймера и рейтинга',n2:'Дружеские эмодзи в онлайн-матчах',n3:'Статус сервера и число игроков на кнопке «Онлайн»',n4:'Новые языки: {l}. Онлайн теперь переведён на все языки',n5:'Сервер стал стабильнее: защита от обрывов и спама',got:'Круто!',projL:'Наши проекты',projT:'Другие наши проекты',pj1:'Кликер про мопса',pj2:'Уютный платформер'},
+en:{zen:'Practice',onl:'Online: {n}',onl0:'Server is up',newL:'What’s new',newT:'What’s new in {v}',n1:'Practice mode: calm play with no timer and no rating',n2:'Friendly emotes in online matches',n3:'Server status and player count on the Online button',n4:'New languages: {l}. Online is now translated everywhere',n5:'More stable server: protection from dropouts and spam',got:'Awesome!',projL:'Our projects',projT:'Our other projects',pj1:'Pug clicker',pj2:'Cozy platformer'},
+zh:{online:'在线对战',srchT:'寻找对手',srch:'正在寻找玩家…',found:'已找到对手！',notFound:'没有找到对手——改为与机器人对战',cancel:'取消',sec:'秒',oppName:'对手',oppSub:'对手已离开，你赢了！',connErr:'无法连接服务器',incompat:'游戏版本与服务器不兼容',surrSure:'确定认输？再点一次',passT:'需要密码',passH:'请输入此昵称的密码',passErr:'密码错误',rep:'精彩回放',repSkip:'点击跳过',
+ zen:'练习',onl:'在线：{n}',onl0:'服务器在线',newL:'更新内容',newT:'{v} 更新内容',n1:'练习模式：没有计时和积分，轻松玩',n2:'在线对战加入友好表情',n3:'“在线”按钮显示服务器状态和玩家人数',n4:'新增语言：{l}。在线部分已全部翻译',n5:'服务器更稳定：防掉线、防刷屏',got:'太棒了！',projL:'我们的作品',projT:'我们的其他作品',pj1:'哈巴狗点击游戏',pj2:'温馨平台跳跃'},
+es:{online:'En línea',srchT:'Buscando rival',srch:'Buscando jugador...',found:'¡Rival encontrado!',notFound:'No hay rival: jugarás contra un bot',cancel:'Cancelar',sec:'seg',oppName:'Rival',oppSub:'El rival se fue. ¡Ganas!',connErr:'Sin conexión con el servidor',incompat:'La versión del juego no es compatible con el servidor',surrSure:'¿Seguro que te rindes? Toca otra vez',passT:'Se necesita contraseña',passH:'Introduce la contraseña de este apodo',passErr:'Contraseña incorrecta',rep:'REPETICIÓN DEL MEJOR MOMENTO',repSkip:'Toca para saltar',
+ zen:'Práctica',onl:'En línea: {n}',onl0:'Servidor activo',newL:'Novedades',newT:'Novedades de {v}',n1:'Práctica: juego tranquilo sin tiempo ni puntuación',n2:'Emojis amistosos en las partidas en línea',n3:'Estado del servidor y número de jugadores en el botón «En línea»',n4:'Nuevos idiomas: {l}. El modo en línea ya está traducido en todos',n5:'Servidor más estable: protección contra cortes y spam',got:'¡Genial!',projL:'Nuestros proyectos',projT:'Otros proyectos nuestros',pj1:'Clicker de un pug',pj2:'Juego de plataformas acogedor'},
+de:{online:'Online',srchT:'Gegner wird gesucht',srch:'Suche nach einem Spieler...',found:'Gegner gefunden!',notFound:'Kein Gegner gefunden – du spielst gegen einen Bot',cancel:'Abbrechen',sec:'Sek.',oppName:'Gegner',oppSub:'Gegner hat verlassen. Du gewinnst!',connErr:'Keine Verbindung zum Server',incompat:'Spielversion passt nicht zum Server',surrSure:'Wirklich aufgeben? Nochmal tippen',passT:'Passwort erforderlich',passH:'Passwort für diesen Namen eingeben',passErr:'Falsches Passwort',rep:'WIEDERHOLUNG DES BESTEN MOMENTS',repSkip:'Tippen zum Überspringen',
+ zen:'Training',onl:'Online: {n}',onl0:'Server erreichbar',newL:'Neuigkeiten',newT:'Neu in {v}',n1:'Training: entspanntes Spielen ohne Zeit und Wertung',n2:'Freundliche Emojis in Online-Spielen',n3:'Serverstatus und Spielerzahl auf dem Online-Knopf',n4:'Neue Sprachen: {l}. Der Online-Modus ist jetzt überall übersetzt',n5:'Stabilerer Server: Schutz vor Abbrüchen und Spam',got:'Super!',projL:'Unsere Projekte',projT:'Weitere Projekte von uns',pj1:'Mops-Klicker',pj2:'Gemütliches Jump-and-run'},
+fr:{online:'En ligne',srchT:'Recherche d’un adversaire',srch:'Recherche d’un joueur...',found:'Adversaire trouvé !',notFound:'Aucun adversaire — tu joues contre un bot',cancel:'Annuler',sec:'s',oppName:'Adversaire',oppSub:'L’adversaire est parti. Victoire !',connErr:'Pas de connexion au serveur',incompat:'La version du jeu est incompatible avec le serveur',surrSure:'Abandonner ? Touche encore',passT:'Mot de passe requis',passH:'Saisis le mot de passe de ce pseudo',passErr:'Mot de passe incorrect',rep:'REPRISE DU MEILLEUR MOMENT',repSkip:'Touche pour passer',
+ zen:'Entraînement',onl:'En ligne : {n}',onl0:'Serveur disponible',newL:'Nouveautés',newT:'Nouveautés de la version {v}',n1:'Entraînement : jeu tranquille, sans chrono ni classement',n2:'Émojis amicaux dans les parties en ligne',n3:'État du serveur et nombre de joueurs sur le bouton « En ligne »',n4:'Nouvelles langues : {l}. Le mode en ligne est désormais traduit partout',n5:'Serveur plus stable : protection contre les coupures et le spam',got:'Super !',projL:'Nos projets',projT:'Nos autres projets',pj1:'Clicker de carlin',pj2:'Jeu de plateforme cosy'},
+pt:{online:'Online',srchT:'Procurando adversário',srch:'Procurando jogador...',found:'Adversário encontrado!',notFound:'Nenhum adversário — jogando contra um bot',cancel:'Cancelar',sec:'s',oppName:'Adversário',oppSub:'O adversário saiu. Você venceu!',connErr:'Sem conexão com o servidor',incompat:'A versão do jogo é incompatível com o servidor',surrSure:'Quer mesmo desistir? Toque de novo',passT:'Senha necessária',passH:'Digite a senha deste apelido',passErr:'Senha incorreta',rep:'REPLAY DO MELHOR MOMENTO',repSkip:'Toque para pular',
+ zen:'Treino',onl:'Online: {n}',onl0:'Servidor disponível',newL:'Novidades',newT:'Novidades da versão {v}',n1:'Treino: jogo tranquilo, sem tempo e sem rating',n2:'Emojis amigáveis nas partidas online',n3:'Status do servidor e número de jogadores no botão «Online»',n4:'Novos idiomas: {l}. O modo online agora está traduzido em todos',n5:'Servidor mais estável: proteção contra quedas e spam',got:'Legal!',projL:'Nossos projetos',projT:'Outros projetos nossos',pj1:'Clicker de pug',pj2:'Plataforma aconchegante'},
+pl:{online:'Online',srchT:'Szukanie rywala',srch:'Szukamy gracza...',found:'Znaleziono rywala!',notFound:'Nie znaleziono rywala — gra z botem',cancel:'Anuluj',sec:'s',oppName:'Rywal',oppSub:'Rywal wyszedł. Wygrana!',connErr:'Brak połączenia z serwerem',incompat:'Wersja gry jest niezgodna z serwerem',surrSure:'Na pewno się poddać? Stuknij jeszcze raz',passT:'Wymagane hasło',passH:'Wpisz hasło dla tego pseudonimu',passErr:'Złe hasło',rep:'POWTÓRKA NAJLEPSZEGO MOMENTU',repSkip:'Stuknij, aby pominąć',
+ zen:'Trening',onl:'Online: {n}',onl0:'Serwer działa',newL:'Co nowego',newT:'Co nowego w {v}',n1:'Trening: spokojna gra bez czasu i rankingu',n2:'Przyjazne emotki w meczach online',n3:'Status serwera i liczba graczy na przycisku „Online”',n4:'Nowe języki: {l}. Tryb online jest teraz przetłumaczony wszędzie',n5:'Stabilniejszy serwer: ochrona przed zerwaniami i spamem',got:'Super!',projL:'Nasze projekty',projT:'Inne nasze projekty',pj1:'Klikacz z mopsem',pj2:'Przytulna gra platformowa'},
+eo:{online:'Enrete',srchT:'Serĉado de kontraŭulo',srch:'Ni serĉas ludanton...',found:'Kontraŭulo trovita!',notFound:'Neniu kontraŭulo — ludo kontraŭ roboto',cancel:'Nuligi',sec:'sek',oppName:'Kontraŭulo',oppSub:'La kontraŭulo foriris. Vi venkas!',connErr:'Neniu konekto al la servilo',incompat:'La ludversio ne kongruas kun la servilo',surrSure:'Ĉu vere cedi? Tuŝu denove',passT:'Pasvorto bezonata',passH:'Enigu la pasvorton por ĉi tiu kaŝnomo',passErr:'Malĝusta pasvorto',rep:'REMONTRO DE LA PLEJ BONA MOMENTO',repSkip:'Tuŝu por transsalti',
+ zen:'Ekzerco',onl:'Enrete: {n}',onl0:'Servilo funkcias',newL:'Novaĵoj',newT:'Novaĵoj en {v}',n1:'Ekzerco: trankvila ludo sen tempo kaj takso',n2:'Amikaj emoĝioj en enretaj ludoj',n3:'Stato de la servilo kaj nombro de ludantoj sur la butono «Enrete»',n4:'Novaj lingvoj: {l}. La enreta parto nun estas tradukita ĉie',n5:'Pli stabila servilo: protekto kontraŭ malkonektoj kaj spamo',got:'Bonege!',projL:'Niaj projektoj',projT:'Aliaj niaj projektoj',pj1:'Klakludo pri pugo',pj2:'Komforta platforma ludo'},
+uk:{online:'Онлайн',srchT:'Пошук суперника',srch:'Шукаємо гравця...',found:'Суперника знайдено!',notFound:'Суперника не знайдено — гра з ботом',cancel:'Скасувати',sec:'сек',oppName:'Суперник',oppSub:'Суперник вийшов. Перемога!',connErr:'Немає зв’язку із сервером',incompat:'Версія гри несумісна із сервером',surrSure:'Точно здатися? Натисни ще раз',passT:'Потрібен пароль',passH:'Введи пароль для цього ніка',passErr:'Неправильний пароль',rep:'ПОВТОР НАЙКРАЩОГО МОМЕНТУ',repSkip:'Натисни, щоб пропустити',
+ zen:'Тренування',onl:'Онлайн: {n}',onl0:'Сервер на зв’язку',newL:'Що нового',newT:'Що нового в {v}',n1:'Тренування — спокійна гра без таймера й рейтингу',n2:'Дружні емодзі в онлайн-матчах',n3:'Стан сервера й кількість гравців на кнопці «Онлайн»',n4:'Нові мови: {l}. Онлайн тепер перекладено всіма мовами',n5:'Сервер став стабільнішим: захист від обривів і спаму',got:'Круто!',projL:'Наші проєкти',projT:'Інші наші проєкти',pj1:'Клікер про мопса',pj2:'Затишний платформер'},
+tr:{online:'Çevrimiçi',srchT:'Rakip aranıyor',srch:'Oyuncu aranıyor...',found:'Rakip bulundu!',notFound:'Rakip bulunamadı — botla oynanıyor',cancel:'İptal',sec:'sn',oppName:'Rakip',oppSub:'Rakip ayrıldı. Kazandın!',connErr:'Sunucuya bağlanılamadı',incompat:'Oyun sürümü sunucuyla uyumsuz',surrSure:'Pes etmek istediğine emin misin? Tekrar dokun',passT:'Şifre gerekli',passH:'Bu takma ad için şifreyi gir',passErr:'Yanlış şifre',rep:'EN İYİ ANIN TEKRARI',repSkip:'Geçmek için dokun',
+ zen:'Antrenman',onl:'Çevrimiçi: {n}',onl0:'Sunucu hazır',newL:'Yenilikler',newT:'{v} sürümündeki yenilikler',n1:'Antrenman: süre ve puan olmadan sakin oyun',n2:'Çevrimiçi maçlarda dostça emojiler',n3:'«Çevrimiçi» düğmesinde sunucu durumu ve oyuncu sayısı',n4:'Yeni diller: {l}. Çevrimiçi bölüm artık her dilde çevrildi',n5:'Daha kararlı sunucu: kopmalara ve spama karşı koruma',got:'Harika!',projL:'Projelerimiz',projT:'Diğer projelerimiz',pj1:'Pug tıklama oyunu',pj2:'Sıcak bir platform oyunu'},
+ja:{online:'オンライン',srchT:'対戦相手を探しています',srch:'プレイヤーを探しています…',found:'対戦相手が見つかりました！',notFound:'対戦相手が見つかりません — ボットと対戦します',cancel:'キャンセル',sec:'秒',oppName:'対戦相手',oppSub:'相手が退出しました。あなたの勝ち！',connErr:'サーバーに接続できません',incompat:'ゲームのバージョンがサーバーと合いません',surrSure:'本当に降参しますか？もう一度タップ',passT:'パスワードが必要です',passH:'このニックネームのパスワードを入力',passErr:'パスワードが違います',rep:'ベストシーン・リプレイ',repSkip:'タップでスキップ',
+ zen:'練習',onl:'オンライン：{n}人',onl0:'サーバー接続OK',newL:'新機能',newT:'{v} の新機能',n1:'練習モード：タイマーもレートもない、のんびりプレイ',n2:'オンライン対戦でフレンドリーなスタンプ',n3:'「オンライン」ボタンにサーバー状態と人数を表示',n4:'新しい言語：{l}。オンライン部分もすべて翻訳済み',n5:'サーバーが安定：切断とスパムへの対策',got:'いいね！',projL:'私たちの作品',projT:'私たちのほかの作品',pj1:'パグのクリッカー',pj2:'ほっこりアクション'},
+ko:{online:'온라인',srchT:'상대 찾는 중',srch:'플레이어를 찾고 있어요...',found:'상대를 찾았어요!',notFound:'상대를 찾지 못했어요 — 봇과 대결해요',cancel:'취소',sec:'초',oppName:'상대',oppSub:'상대가 나갔어요. 승리!',connErr:'서버에 연결할 수 없어요',incompat:'게임 버전이 서버와 맞지 않아요',surrSure:'정말 항복할까요? 한 번 더 누르세요',passT:'비밀번호 필요',passH:'이 닉네임의 비밀번호를 입력하세요',passErr:'비밀번호가 틀려요',rep:'베스트 장면 다시보기',repSkip:'눌러서 건너뛰기',
+ zen:'연습',onl:'온라인: {n}',onl0:'서버 연결됨',newL:'새 소식',newT:'{v} 새 소식',n1:'연습 모드: 타이머와 레이팅 없이 편안하게',n2:'온라인 경기에서 친근한 이모티콘',n3:'‘온라인’ 버튼에 서버 상태와 접속자 수 표시',n4:'새 언어: {l}. 온라인 화면도 모두 번역됐어요',n5:'서버 안정화: 끊김과 스팸 방지',got:'좋아요!',projL:'다른 프로젝트',projT:'우리의 다른 프로젝트',pj1:'퍼그 클리커',pj2:'아늑한 플랫포머'},
+it:{online:'Online',srchT:'Ricerca avversario',srch:'Cerchiamo un giocatore...',found:'Avversario trovato!',notFound:'Nessun avversario: giochi contro un bot',cancel:'Annulla',sec:'sec',oppName:'Avversario',oppSub:'L’avversario è uscito. Hai vinto!',connErr:'Nessuna connessione al server',incompat:'La versione del gioco non è compatibile con il server',surrSure:'Vuoi arrenderti? Tocca ancora',passT:'Password richiesta',passH:'Inserisci la password per questo nome',passErr:'Password errata',rep:'REPLAY DEL MOMENTO MIGLIORE',repSkip:'Tocca per saltare',
+ zen:'Allenamento',onl:'Online: {n}',onl0:'Server attivo',newL:'Novità',newT:'Novità della versione {v}',n1:'Allenamento: gioco tranquillo senza tempo né punteggio',n2:'Emoji amichevoli nelle partite online',n3:'Stato del server e numero di giocatori sul pulsante «Online»',n4:'Nuove lingue: {l}. La modalità online ora è tradotta ovunque',n5:'Server più stabile: protezione da disconnessioni e spam',got:'Fantastico!',projL:'I nostri progetti',projT:'Altri nostri progetti',pj1:'Clicker con un carlino',pj2:'Platform accogliente'},
+id:{online:'Online',srchT:'Mencari lawan',srch:'Mencari pemain...',found:'Lawan ditemukan!',notFound:'Lawan tidak ditemukan — bermain lawan bot',cancel:'Batal',sec:'dtk',oppName:'Lawan',oppSub:'Lawan keluar. Kamu menang!',connErr:'Tidak ada koneksi ke server',incompat:'Versi game tidak cocok dengan server',surrSure:'Yakin menyerah? Ketuk lagi',passT:'Perlu kata sandi',passH:'Masukkan kata sandi untuk nama ini',passErr:'Kata sandi salah',rep:'ULANGAN MOMEN TERBAIK',repSkip:'Ketuk untuk lewati',
+ zen:'Latihan',onl:'Online: {n}',onl0:'Server aktif',newL:'Yang baru',newT:'Yang baru di {v}',n1:'Latihan: main santai tanpa timer dan rating',n2:'Emoji ramah di pertandingan online',n3:'Status server dan jumlah pemain di tombol «Online»',n4:'Bahasa baru: {l}. Mode online kini diterjemahkan di semua bahasa',n5:'Server lebih stabil: perlindungan dari putus koneksi dan spam',got:'Keren!',projL:'Proyek kami',projT:'Proyek kami lainnya',pj1:'Game klik pug',pj2:'Platformer yang nyaman'},
+kk:{online:'Онлайн',srchT:'Қарсылас іздеу',srch:'Ойыншы іздеп жатырмыз...',found:'Қарсылас табылды!',notFound:'Қарсылас табылмады — ботпен ойнайсың',cancel:'Бас тарту',sec:'сек',oppName:'Қарсылас',oppSub:'Қарсылас шығып кетті. Жеңіс!',connErr:'Серверге қосылу мүмкін емес',incompat:'Ойын нұсқасы серверге сәйкес келмейді',surrSure:'Шынымен берілесің бе? Тағы бас',passT:'Құпиясөз керек',passH:'Осы лақап ат үшін құпиясөзді енгіз',passErr:'Құпиясөз қате',rep:'ЕҢ ЖАҚСЫ СӘТТІҢ ҚАЙТАЛАУЫ',repSkip:'Өткізіп жіберу үшін бас',
+ zen:'Жаттығу',onl:'Онлайн: {n}',onl0:'Сервер жұмыс істеп тұр',newL:'Жаңалықтар',newT:'{v} нұсқасындағы жаңалықтар',n1:'Жаттығу: таймерсіз және рейтингсіз тыныш ойын',n2:'Онлайн матчтардағы достық эмодзилер',n3:'«Онлайн» түймесінде сервер күйі мен ойыншылар саны',n4:'Жаңа тілдер: {l}. Онлайн енді барлық тілде аударылған',n5:'Сервер тұрақтырақ: үзілістер мен спамнан қорғаныс',got:'Тамаша!',projL:'Біздің жобалар',projT:'Біздің басқа жобалар',pj1:'Мопс туралы кликер',pj2:'Жайлы платформер'},
+hi:{online:'ऑनलाइन',srchT:'विरोधी की खोज',srch:'खिलाड़ी ढूँढ रहे हैं...',found:'विरोधी मिल गया!',notFound:'कोई विरोधी नहीं मिला — बॉट से खेलें',cancel:'रद्द करें',sec:'सेक',oppName:'विरोधी',oppSub:'विरोधी चला गया। आप जीते!',connErr:'सर्वर से कनेक्शन नहीं है',incompat:'गेम का संस्करण सर्वर से मेल नहीं खाता',surrSure:'पक्का हार मानें? फिर से टैप करें',passT:'पासवर्ड चाहिए',passH:'इस नाम का पासवर्ड डालें',passErr:'गलत पासवर्ड',rep:'सर्वश्रेष्ठ पल का रीप्ले',repSkip:'छोड़ने के लिए टैप करें',
+ zen:'अभ्यास',onl:'ऑनलाइन: {n}',onl0:'सर्वर चालू है',newL:'नया क्या है',newT:'{v} में नया क्या है',n1:'अभ्यास मोड: बिना टाइमर और रेटिंग के आराम से खेलें',n2:'ऑनलाइन मैचों में दोस्ताना इमोजी',n3:'«ऑनलाइन» बटन पर सर्वर की स्थिति और खिलाड़ियों की संख्या',n4:'नई भाषाएँ: {l}। ऑनलाइन हिस्सा अब सभी भाषाओं में अनुवादित है',n5:'ज़्यादा स्थिर सर्वर: कनेक्शन टूटने और स्पैम से सुरक्षा',got:'बढ़िया!',projL:'हमारे प्रोजेक्ट',projT:'हमारे अन्य प्रोजेक्ट',pj1:'पग क्लिकर गेम',pj2:'आरामदायक प्लेटफ़ॉर्मर'}
+};
+for(const l in TX)Object.assign(T[l],TX[l]);
+
+// TNL — шесть новых языков (полные словари): арабский, нидерландский, вьетнамский, тайский, чешский, румынский
+const TNL={
+ar:{title:'هوكي<br>الباغ',sub:'واحد ضد واحد مع الروبوتات',nick:'الاسم المستعار',ok:'حسنًا',elo:'ELO',rank:'المركز',games:'المباريات',wl:'فوز / خسارة',play:'العب',board:'لوحة المتصدرين',hint:'المرمى الأزرق لك، سدّد نحو المرمى الأحمر. حرّك الباغ بإصبعك في نصف ملعبك.<br>يُحفظ التصنيف والأسماء على هذا الهاتف فقط.',back:'رجوع',boardT:'المتصدرون',live:'مباشر',feedH:'آخر المباريات',noFeed:'لا توجد مباريات بعد.',pause:'إيقاف مؤقت',resume:'متابعة',surr:'استسلام',again:'مباراة أخرى',home:'القائمة',you:'أنت',ot:'وقت إضافي',go:'انطلق!',goal:'هدف!',conc:'هدف في مرماك',win:'فوز',lose:'خسارة',draw:'تعادل',rating:'التصنيف',opp:'الخصم',rot:'أدر هاتفك أفقيًا',min2:'حرفان على الأقل',badNick:'هذا الاسم غير مسموح.',botNick:'هذا اسم روبوت، اختر اسمًا آخر.',def:'لاعب',wins:'فوز',losses:'خسارة',fBot:'{a} هزم {b}',fWin:'لقد هزمت {b} {s}',fLose:'خسرت أمام {b} {s}',fDraw:'تعادل مع {b} {s}',language:'اللغة',more:'المزيد',snd:'الصوت',sOn:'تشغيل',sOff:'إيقاف',to5:'حتى 5',wSub:'لعب رائع!',lSub:'يحدث ذلك. مباراة ثأر؟',dSub:'مباراة متكافئة جدًا.',settings:'الإعدادات',diff:'صعوبة الروبوت',len:'مدة المباراة',paddle:'حجم المضرب',reset:'إعادة ضبط التصنيف',resetSure:'متأكد؟ اضغط مرة أخرى',resetHint:'يعيد ضبط ELO وجدول المتصدرين. تبقى الأسماء والإعدادات.',min:'د',dKids:'سهل جدًا',dEasy:'سهل',dNormal:'متوسط',dHard:'صعب',pNorm:'عادي',pBig:'كبير',
+ online:'أونلاين',srchT:'البحث عن خصم',srch:'نبحث عن لاعب...',found:'تم العثور على خصم!',notFound:'لم يُعثر على خصم — ستلعب ضد روبوت',cancel:'إلغاء',sec:'ث',oppName:'الخصم',oppSub:'غادر الخصم. فزت!',connErr:'لا يوجد اتصال بالخادم',incompat:'إصدار اللعبة غير متوافق مع الخادم',surrSure:'هل تريد الاستسلام؟ اضغط مرة أخرى',passT:'كلمة المرور مطلوبة',passH:'أدخل كلمة المرور لهذا الاسم',passErr:'كلمة المرور خاطئة',rep:'إعادة أفضل لحظة',repSkip:'اضغط للتخطي',
+ zen:'تدريب',onl:'متصل الآن: {n}',onl0:'الخادم متاح',newL:'ما الجديد',newT:'ما الجديد في {v}',n1:'وضع التدريب: لعب هادئ بلا مؤقت ولا تصنيف',n2:'رموز تعبيرية ودّية في المباريات عبر الإنترنت',n3:'حالة الخادم وعدد اللاعبين على زر «أونلاين»',n4:'لغات جديدة: {l}. وأصبح وضع الأونلاين مترجمًا بالكامل',n5:'خادم أكثر استقرارًا: حماية من الانقطاع والرسائل المزعجة',got:'رائع!',projL:'مشاريعنا',projT:'مشاريعنا الأخرى',pj1:'لعبة نقر عن الباغ',pj2:'لعبة منصّات مريحة'},
+nl:{title:'MOPS<br>HOCKEY',sub:'Een tegen een, tegen bots',nick:'Bijnaam',ok:'OK',elo:'ELO',rank:'Plek',games:'Spellen',wl:'W / V',play:'Spelen',board:'Ranglijst',hint:'Het blauwe doel is van jou, schiet op het rode. Sleep je mops met je vinger over jouw helft.<br>Scores en bijnamen worden alleen op deze telefoon bewaard.',back:'Terug',boardT:'Ranglijst',live:'live',feedH:'Laatste wedstrijden',noFeed:'Nog geen wedstrijden.',pause:'Pauze',resume:'Verder',surr:'Opgeven',again:'Nog een keer',home:'Menu',you:'Jij',ot:'VERLENGING',go:'GO!',goal:'DOELPUNT!',conc:'Tegendoelpunt',win:'Gewonnen',lose:'Verloren',draw:'Gelijkspel',rating:'Rating',opp:'Tegenstander',rot:'Draai je telefoon op zijn kant',min2:'Minstens 2 tekens',badNick:'Die bijnaam mag niet.',botNick:'Dat is een botnaam, kies een andere.',def:'Speler',wins:['zege','zeges'],losses:['nederlaag','nederlagen'],fBot:'{a} versloeg {b}',fWin:'Jij versloeg {b} {s}',fLose:'Je verloor van {b} {s}',fDraw:'Gelijkspel met {b} {s}',language:'Taal',more:'Meer',snd:'Geluid',sOn:'Aan',sOff:'Uit',to5:'eerste tot 5',wSub:'Mooi gespeeld!',lSub:'Kan gebeuren. Revanche?',dSub:'Een heel spannende wedstrijd.',settings:'Instellingen',diff:'Moeilijkheid van de bot',len:'Duur van de wedstrijd',paddle:'Grootte van je mops',reset:'Rating resetten',resetSure:'Zeker? Tik nog eens',resetHint:'Zet ELO en de ranglijst terug. Bijnamen en instellingen blijven.',min:'min',dKids:'Heel makkelijk',dEasy:'Makkelijk',dNormal:'Gemiddeld',dHard:'Moeilijk',pNorm:'Normaal',pBig:'Groot',
+ online:'Online',srchT:'Tegenstander zoeken',srch:'We zoeken een speler...',found:'Tegenstander gevonden!',notFound:'Geen tegenstander — je speelt tegen een bot',cancel:'Annuleren',sec:'sec',oppName:'Tegenstander',oppSub:'Tegenstander is weg. Jij wint!',connErr:'Geen verbinding met de server',incompat:'Spelversie past niet bij de server',surrSure:'Echt opgeven? Tik nog eens',passT:'Wachtwoord nodig',passH:'Voer het wachtwoord voor deze bijnaam in',passErr:'Verkeerd wachtwoord',rep:'HERHALING VAN HET BESTE MOMENT',repSkip:'Tik om over te slaan',
+ zen:'Oefenen',onl:'Online: {n}',onl0:'Server bereikbaar',newL:'Nieuw',newT:'Nieuw in {v}',n1:'Oefenen: rustig spelen zonder timer en rating',n2:'Vriendelijke emoji in online wedstrijden',n3:'Serverstatus en aantal spelers op de knop «Online»',n4:'Nieuwe talen: {l}. Online is nu overal vertaald',n5:'Stabielere server: bescherming tegen verbrekingen en spam',got:'Top!',projL:'Onze projecten',projT:'Onze andere projecten',pj1:'Mops-klikspel',pj2:'Gezellige platformgame'},
+vi:{title:'PUG<br>HOCKEY',sub:'Một đấu một với bot',nick:'Biệt danh',ok:'OK',elo:'ELO',rank:'Hạng',games:'Trận',wl:'T / B',play:'Chơi',board:'Bảng xếp hạng',hint:'Khung thành xanh là của bạn, hãy sút vào khung thành đỏ. Dùng ngón tay kéo chú pug trên nửa sân của bạn.<br>Điểm và biệt danh chỉ được lưu trên điện thoại này.',back:'Quay lại',boardT:'Xếp hạng',live:'trực tiếp',feedH:'Trận gần đây',noFeed:'Chưa có trận nào.',pause:'Tạm dừng',resume:'Tiếp tục',surr:'Đầu hàng',again:'Chơi lại',home:'Menu',you:'Bạn',ot:'HIỆP PHỤ',go:'BẮT ĐẦU!',goal:'VÀO!',conc:'Thủng lưới',win:'Chiến thắng',lose:'Thất bại',draw:'Hòa',rating:'Điểm',opp:'Đối thủ',rot:'Hãy xoay ngang điện thoại',min2:'Ít nhất 2 ký tự',badNick:'Biệt danh này không hợp lệ.',botNick:'Đây là tên của bot, hãy chọn tên khác.',def:'Người chơi',wins:'thắng',losses:'thua',fBot:'{a} thắng {b}',fWin:'Bạn thắng {b} {s}',fLose:'Bạn thua {b} {s}',fDraw:'Hòa với {b} {s}',language:'Ngôn ngữ',more:'Thêm',snd:'Âm thanh',sOn:'Bật',sOff:'Tắt',to5:'ai đến 5 trước',wSub:'Chơi hay lắm!',lSub:'Chuyện thường thôi. Đấu lại nhé?',dSub:'Một trận rất cân tài cân sức.',settings:'Cài đặt',diff:'Độ khó của bot',len:'Thời lượng trận',paddle:'Kích thước vợt',reset:'Đặt lại điểm',resetSure:'Chắc chứ? Chạm lần nữa',resetHint:'Đặt lại ELO và bảng xếp hạng. Biệt danh và cài đặt được giữ nguyên.',min:'phút',dKids:'Rất dễ',dEasy:'Dễ',dNormal:'Vừa',dHard:'Khó',pNorm:'Thường',pBig:'Lớn',
+ online:'Trực tuyến',srchT:'Đang tìm đối thủ',srch:'Đang tìm người chơi...',found:'Đã tìm thấy đối thủ!',notFound:'Không tìm thấy đối thủ — chơi với bot',cancel:'Hủy',sec:'giây',oppName:'Đối thủ',oppSub:'Đối thủ đã thoát. Bạn thắng!',connErr:'Không kết nối được máy chủ',incompat:'Phiên bản game không tương thích với máy chủ',surrSure:'Chắc chắn đầu hàng? Chạm lần nữa',passT:'Cần mật khẩu',passH:'Nhập mật khẩu cho biệt danh này',passErr:'Sai mật khẩu',rep:'XEM LẠI KHOẢNH KHẮC ĐẸP NHẤT',repSkip:'Chạm để bỏ qua',
+ zen:'Luyện tập',onl:'Trực tuyến: {n}',onl0:'Máy chủ sẵn sàng',newL:'Có gì mới',newT:'Có gì mới ở {v}',n1:'Luyện tập: chơi thư thả, không đếm giờ, không tính điểm',n2:'Biểu tượng cảm xúc thân thiện trong trận trực tuyến',n3:'Trạng thái máy chủ và số người chơi trên nút «Trực tuyến»',n4:'Ngôn ngữ mới: {l}. Phần trực tuyến đã được dịch đầy đủ',n5:'Máy chủ ổn định hơn: chống rớt mạng và spam',got:'Tuyệt!',projL:'Dự án của chúng tôi',projT:'Các dự án khác của chúng tôi',pj1:'Game bấm chú chó pug',pj2:'Game đi cảnh ấm áp'},
+th:{title:'ปั๊ก<br>ฮอกกี้',sub:'ตัวต่อตัวกับบอท',nick:'ชื่อเล่น',ok:'ตกลง',elo:'ELO',rank:'อันดับ',games:'แมตช์',wl:'ชนะ / แพ้',play:'เล่น',board:'ตารางคะแนน',hint:'ประตูสีน้ำเงินเป็นของคุณ ยิงเข้าประตูสีแดง ลากน้องปั๊กด้วยนิ้วในครึ่งสนามของคุณ<br>คะแนนและชื่อเล่นจะบันทึกไว้ในโทรศัพท์เครื่องนี้เท่านั้น',back:'กลับ',boardT:'ตารางคะแนน',live:'สด',feedH:'แมตช์ล่าสุด',noFeed:'ยังไม่มีแมตช์',pause:'หยุดชั่วคราว',resume:'เล่นต่อ',surr:'ยอมแพ้',again:'เล่นอีกครั้ง',home:'เมนู',you:'คุณ',ot:'ต่อเวลา',go:'ลุย!',goal:'ประตู!',conc:'เสียประตู',win:'ชนะ',lose:'แพ้',draw:'เสมอ',rating:'เรตติ้ง',opp:'คู่ต่อสู้',rot:'โปรดหมุนโทรศัพท์เป็นแนวนอน',min2:'อย่างน้อย 2 ตัวอักษร',badNick:'ใช้ชื่อเล่นนี้ไม่ได้',botNick:'นี่เป็นชื่อบอท โปรดเลือกชื่ออื่น',def:'ผู้เล่น',wins:'ชนะ',losses:'แพ้',fBot:'{a} ชนะ {b}',fWin:'คุณชนะ {b} {s}',fLose:'คุณแพ้ {b} {s}',fDraw:'เสมอกับ {b} {s}',language:'ภาษา',more:'เพิ่มเติม',snd:'เสียง',sOn:'เปิด',sOff:'ปิด',to5:'ใครถึง 5 ก่อน',wSub:'เล่นได้เยี่ยม!',lSub:'เป็นเรื่องปกติ ลองอีกตา?',dSub:'เป็นแมตช์ที่สูสีมาก',settings:'ตั้งค่า',diff:'ความยากของบอท',len:'ความยาวแมตช์',paddle:'ขนาดไม้ตี',reset:'รีเซ็ตเรตติ้ง',resetSure:'แน่ใจไหม? แตะอีกครั้ง',resetHint:'รีเซ็ต ELO และตารางคะแนน ชื่อเล่นและการตั้งค่ายังอยู่',min:'นาที',dKids:'ง่ายมาก',dEasy:'ง่าย',dNormal:'ปานกลาง',dHard:'ยาก',pNorm:'ปกติ',pBig:'ใหญ่',
+ online:'ออนไลน์',srchT:'กำลังหาคู่ต่อสู้',srch:'กำลังค้นหาผู้เล่น...',found:'พบคู่ต่อสู้แล้ว!',notFound:'ไม่พบคู่ต่อสู้ — เล่นกับบอทแทน',cancel:'ยกเลิก',sec:'วิ',oppName:'คู่ต่อสู้',oppSub:'คู่ต่อสู้ออกไปแล้ว คุณชนะ!',connErr:'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้',incompat:'เวอร์ชันเกมไม่ตรงกับเซิร์ฟเวอร์',surrSure:'ยอมแพ้จริงหรือ? แตะอีกครั้ง',passT:'ต้องใช้รหัสผ่าน',passH:'ใส่รหัสผ่านของชื่อเล่นนี้',passErr:'รหัสผ่านไม่ถูกต้อง',rep:'รีเพลย์ช่วงเวลาที่ดีที่สุด',repSkip:'แตะเพื่อข้าม',
+ zen:'ฝึกซ้อม',onl:'ออนไลน์: {n}',onl0:'เซิร์ฟเวอร์พร้อมใช้งาน',newL:'มีอะไรใหม่',newT:'มีอะไรใหม่ใน {v}',n1:'โหมดฝึกซ้อม: เล่นสบาย ๆ ไม่มีจับเวลาและไม่มีเรตติ้ง',n2:'อีโมจิสุดน่ารักในแมตช์ออนไลน์',n3:'แสดงสถานะเซิร์ฟเวอร์และจำนวนผู้เล่นบนปุ่ม «ออนไลน์»',n4:'ภาษาใหม่: {l} และแปลโหมดออนไลน์ครบทุกภาษาแล้ว',n5:'เซิร์ฟเวอร์เสถียรขึ้น: ป้องกันการหลุดและสแปม',got:'เยี่ยม!',projL:'โปรเจกต์ของเรา',projT:'โปรเจกต์อื่น ๆ ของเรา',pj1:'เกมแตะน้องปั๊ก',pj2:'เกมแพลตฟอร์มอบอุ่น'},
+cs:{title:'MOPSÍ<br>HOKEJ',sub:'Jeden na jednoho proti botům',nick:'Přezdívka',ok:'OK',elo:'ELO',rank:'Pořadí',games:'Zápasy',wl:'V / P',play:'Hrát',board:'Žebříček',hint:'Modrá branka je tvoje, střílej do červené. Táhni mopsíka prstem po své polovině.<br>Hodnocení a přezdívky se ukládají jen v tomto telefonu.',back:'Zpět',boardT:'Žebříček',live:'živě',feedH:'Poslední zápasy',noFeed:'Zatím žádné zápasy.',pause:'Pauza',resume:'Pokračovat',surr:'Vzdát se',again:'Ještě jeden',home:'Menu',you:'Ty',ot:'PRODLOUŽENÍ',go:'HRAJ!',goal:'GÓL!',conc:'Obdržený gól',win:'Výhra',lose:'Prohra',draw:'Remíza',rating:'Hodnocení',opp:'Soupeř',rot:'Otoč telefon na šířku',min2:'Alespoň 2 znaky',badNick:'Tato přezdívka není povolená.',botNick:'Tak se jmenuje bot, vyber jiné jméno.',def:'Hráč',wins:n=>n===1?'výhra':n>=2&&n<=4?'výhry':'výher',losses:n=>n===1?'prohra':n>=2&&n<=4?'prohry':'proher',fBot:'{a} porazil {b}',fWin:'Porazil jsi {b} {s}',fLose:'Prohrál jsi s {b} {s}',fDraw:'Remíza s {b} {s}',language:'Jazyk',more:'Další',snd:'Zvuk',sOn:'Zap',sOff:'Vyp',to5:'do 5',wSub:'Pěkně zahráno!',lSub:'To se stává. Odveta?',dSub:'Velmi vyrovnaný zápas.',settings:'Nastavení',diff:'Obtížnost bota',len:'Délka zápasu',paddle:'Velikost pálky',reset:'Resetovat hodnocení',resetSure:'Opravdu? Klepni znovu',resetHint:'Vynuluje ELO a žebříček. Přezdívky a nastavení zůstanou.',min:'min',dKids:'Velmi snadná',dEasy:'Snadná',dNormal:'Střední',dHard:'Těžká',pNorm:'Běžná',pBig:'Velká',
+ online:'Online',srchT:'Hledání soupeře',srch:'Hledáme hráče...',found:'Soupeř nalezen!',notFound:'Soupeř nenalezen — hraješ proti botovi',cancel:'Zrušit',sec:'s',oppName:'Soupeř',oppSub:'Soupeř odešel. Vyhráváš!',connErr:'Žádné spojení se serverem',incompat:'Verze hry není kompatibilní se serverem',surrSure:'Opravdu se vzdát? Klepni znovu',passT:'Je potřeba heslo',passH:'Zadej heslo k této přezdívce',passErr:'Špatné heslo',rep:'OPAKOVÁNÍ NEJLEPŠÍHO MOMENTU',repSkip:'Klepnutím přeskočíš',
+ zen:'Trénink',onl:'Online: {n}',onl0:'Server je dostupný',newL:'Novinky',newT:'Novinky ve verzi {v}',n1:'Trénink: klidná hra bez časovače a hodnocení',n2:'Přátelské emoji v online zápasech',n3:'Stav serveru a počet hráčů na tlačítku „Online“',n4:'Nové jazyky: {l}. Online část je nyní přeložena všude',n5:'Stabilnější server: ochrana před výpadky a spamem',got:'Skvělé!',projL:'Naše projekty',projT:'Další naše projekty',pj1:'Klikačka s mopsem',pj2:'Útulná plošinovka'},
+ro:{title:'HOCHEI<br>CU PUGI',sub:'Unu la unu împotriva boților',nick:'Poreclă',ok:'OK',elo:'ELO',rank:'Loc',games:'Meciuri',wl:'V / Î',play:'Joacă',board:'Clasament',hint:'Poarta albastră este a ta, șutează în cea roșie. Trage cățelul pug cu degetul pe jumătatea ta.<br>Scorurile și poreclele se salvează doar pe acest telefon.',back:'Înapoi',boardT:'Clasament',live:'live',feedH:'Ultimele meciuri',noFeed:'Încă nu sunt meciuri.',pause:'Pauză',resume:'Continuă',surr:'Renunță',again:'Încă un meci',home:'Meniu',you:'Tu',ot:'PRELUNGIRI',go:'START!',goal:'GOL!',conc:'Gol primit',win:'Victorie',lose:'Înfrângere',draw:'Egalitate',rating:'Rating',opp:'Adversar',rot:'Întoarce telefonul pe orizontală',min2:'Cel puțin 2 caractere',badNick:'Această poreclă nu este permisă.',botNick:'Acesta este numele unui bot, alege altul.',def:'Jucător',wins:n=>n===1?'victorie':(n===0||(n%100>=2&&n%100<=19))?'victorii':'de victorii',losses:n=>n===1?'înfrângere':(n===0||(n%100>=2&&n%100<=19))?'înfrângeri':'de înfrângeri',fBot:'{a} l-a învins pe {b}',fWin:'L-ai învins pe {b} {s}',fLose:'Ai pierdut cu {b} {s}',fDraw:'Egalitate cu {b} {s}',language:'Limba',more:'Mai mult',snd:'Sunet',sOn:'Da',sOff:'Nu',to5:'primul la 5',wSub:'Bine jucat!',lSub:'Se întâmplă. Revanșă?',dSub:'Un meci foarte echilibrat.',settings:'Setări',diff:'Dificultatea botului',len:'Durata meciului',paddle:'Mărimea paletei',reset:'Resetează ratingul',resetSure:'Sigur? Atinge din nou',resetHint:'Resetează ELO și clasamentul. Poreclele și setările rămân.',min:'min',dKids:'Foarte ușor',dEasy:'Ușor',dNormal:'Mediu',dHard:'Greu',pNorm:'Normală',pBig:'Mare',
+ online:'Online',srchT:'Căutăm adversar',srch:'Căutăm un jucător...',found:'Adversar găsit!',notFound:'Nu am găsit adversar — joci cu un bot',cancel:'Anulează',sec:'sec',oppName:'Adversar',oppSub:'Adversarul a ieșit. Ai câștigat!',connErr:'Fără conexiune la server',incompat:'Versiunea jocului nu este compatibilă cu serverul',surrSure:'Sigur renunți? Atinge din nou',passT:'Este nevoie de parolă',passH:'Introdu parola pentru această poreclă',passErr:'Parolă greșită',rep:'REVEDERE: CEL MAI BUN MOMENT',repSkip:'Atinge pentru a sări peste',
+ zen:'Antrenament',onl:'Online: {n}',onl0:'Serverul este activ',newL:'Noutăți',newT:'Noutăți în {v}',n1:'Antrenament: joc liniștit, fără cronometru și rating',n2:'Emoji prietenoase în meciurile online',n3:'Starea serverului și numărul de jucători pe butonul «Online»',n4:'Limbi noi: {l}. Partea online este acum tradusă peste tot',n5:'Server mai stabil: protecție împotriva căderilor și a spamului',got:'Super!',projL:'Proiectele noastre',projT:'Alte proiecte ale noastre',pj1:'Clicker cu un pug',pj2:'Platformer confortabil'}
+};
+Object.assign(T,TNL);
 const DIFF={kids:{k:.35,r:1.6},easy:{k:.5,r:1.3},normal:{k:.75,r:1.1},hard:{k:1,r:1}};
 let SET={d:'easy',m:120,big:0,snd:1};try{Object.assign(SET,JSON.parse(localStorage.getItem('mopsHockey.set')))}catch(e){}
 if(!DIFF[SET.d])SET.d='easy';
@@ -247,7 +373,7 @@ const saveSet=()=>{try{localStorage.setItem('mopsHockey.set',JSON.stringify(SET)
 let L=(()=>{try{const s=localStorage.getItem('mopsHockey.lang');if(T[s])return s}catch(e){}const n=(navigator.language||'en').slice(0,2);return T[n]?n:'en'})();
 const tx=(k,v={})=>String(T[L][k]??T.en[k]??k).replace(/\{(\w+)\}/g,(_,m)=>v[m]??'');
 // форма слова по числу: [1, 2-4, 5+] для славянских языков, [1, остальные] для остальных
-const plF=(f,n)=>{if(!Array.isArray(f))return f;if(f.length===2)return n===1?f[0]:f[1];const m=n%10,h=n%100;return m===1&&h!==11?f[0]:m>=2&&m<=4&&(h<12||h>14)?f[1]:f[2]};
+const plF=(f,n)=>{if(typeof f==='function')return f(n);if(!Array.isArray(f))return f;if(f.length===2)return n===1?f[0]:f[1];const m=n%10,h=n%100;return m===1&&h!==11?f[0]:m>=2&&m<=4&&(h<12||h>14)?f[1]:f[2]};
 const LEET={'0':'о','1':'и','3':'е','4':'а','5':'с','6':'б','7':'т','@':'а','$':'с','ё':'е'};
 const LAT={a:'а',b:'в',c:'с',e:'е',h:'н',k:'к',m:'м',o:'о',p:'р',t:'т',x:'х',y:'у'};
 const STEMS={ru:['ебл','ебу','ебан','ебал','хуй','хуе','хуя','пизд','бляд','блят','сука','сучк','мудак','мудил','залуп','гандон','пидор','пидар','шлюх','мразь','дроч','говно'],lat:['fuck','shit','bitch','cunt','dick','pussy','nigg','fag','whore','slut','asshole','porn','nazi','mierda','joder','cabron','pendejo','hijoputa','scheiss','scheiße','fick','wichser','arschloch','hurensohn','fotze','kurw','chuj','pierdol','jeba','dziwk','szmat'],zh:['傻逼','操你','草泥马','日你','妈的','婊子','鸡巴','屌','狗日']};
@@ -268,6 +394,7 @@ const ELO0=1000,ELO_MIN=100,K_BOT=10,SEEDS=[800,1000,1200,1400,1600,1800];
 const kOf=o=>o.g<10?40:o.g<40?24:16;
 const mk=e=>({e,g:0,w:0,l:0,t:0,d:0});
 const mkBot=i=>({...mk(SEEDS[i]),k:i,tr:SEEDS[i]});
+let NEW_PLAYER=true;try{NEW_PLAYER=!localStorage.getItem('mopsHockey.v1')}catch(e){}
 let DB=null;try{DB=JSON.parse(localStorage.getItem('mopsHockey.v1'))}catch(e){}
 if(!DB||!DB.me||!DB.bots)DB={me:mk(ELO0),bots:SEEDS.map((_,i)=>mkBot(i)),v:2};
 if(DB.v!==2){DB.bots.forEach((o,i)=>{o.e=SEEDS[i];o.d=0});DB.v=2} // версия 2: старый дрейф ботов сбрасываем к базовым рейтингам
@@ -279,7 +406,7 @@ const save=()=>{DB.feed=FEED;try{localStorage.setItem('mopsHockey.v1',JSON.strin
 const pname=()=>DB.me.n||tx('def');
 const nm=i=>i<0?pname():NAMES[L][DB.bots[i].k];
 const fmt=v=>{const s=Math.max(0,Math.ceil(v));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-let FEED=DB.feed||[],curBot=null,curIdx=-1,opp=null,phase='menu',phaseT=0,ovT=0,lastN=0,matchLeft=120,ot=false,score={p:0,b:0},paused=false,serveDir=1,stk=0,stl=0,drag=false,last=performance.now(),DPR=1,S=1,OX=0,OY=0,RX=0,RY=0,VERT=false;
+let FEED=DB.feed||[],curBot=null,curIdx=-1,opp=null,phase='menu',phaseT=0,ovT=0,lastN=0,matchLeft=120,ot=false,score={p:0,b:0},paused=false,serveDir=1,stk=0,stl=0,drag=false,last=performance.now(),DPR=1,S=1,OX=0,OY=0,RX=0,RY=0,VERT=false,ZEN=false,zenT=0;
 const cv=$('c'),ctx=cv.getContext('2d');
 const pl={x:130,y:H/2,vx:0,vy:0,tx:130,ty:H/2,r:34,minX:38,maxX:W/2-38,maxSp:2600};
 const bd={x:W-130,y:H/2,vx:0,vy:0,tx:W-130,ty:H/2,r:34,minX:W/2+38,maxX:W-38,maxSp:600,sk:.5,tt:0,err:0};
@@ -317,14 +444,14 @@ function simBots(){
 const TOP=['ru','en','zh','es','fr'];
 const langBtns=(keys,more)=>keys.map(k=>`<button data-l="${k}" class="${k===L?'on':''}">${LANGS[k]}</button>`).join('')+(more?`<button data-more="1">${tx('more')}</button>`:'');
 function applyLang(){
-  document.documentElement.lang=L;
+  document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
   document.title=tx('title').replace(/<br>/g,' ');
   document.querySelectorAll('[data-t]').forEach(el=>el.innerHTML=tx(el.dataset.t));
   $('langs').innerHTML=langBtns(TOP,true);$('setLangs').innerHTML=langBtns(Object.keys(LANGS),false);
   $('nick').value=DB.me.n;
   renderMenu();
   spanify(document.querySelector('#menu h1'));
-  $('toOnline').textContent=tx('online')+' (v'+APP_VER+')';
+  $('onT').textContent=tx('online');$('verN').textContent='v'+APP_VER;renderSrv();
 }
 $('langs').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -376,10 +503,10 @@ function checkPass(){
   else{$('passErr').textContent=tx('passErr')}
 }
 function showMenu(){
-  rpReset();netClose();phase='menu';curBot=null;shakeT=0;document.body.classList.remove('game');
-  ['board','end','pause','sets','srch'].forEach(id=>$(id).classList.add('hid'));
+  rpReset();netClose();phase='menu';curBot=null;shakeT=0;ZEN=false;EM.length=0;setOnline(false);document.body.classList.remove('game');
+  ['board','end','pause','sets','srch','whatM','projM'].forEach(id=>$(id).classList.add('hid'));
   $('menu').classList.remove('hid');$('ov').style.opacity=0;ovT=0;
-  $('nick').value=DB.me.n;renderMenu();
+  $('nick').value=DB.me.n;renderMenu();pollSrv();
 }
 function showBoard(){$('menu').classList.add('hid');$('board').classList.remove('hid');renderBoard()}
 let resetArmed=false;
@@ -435,7 +562,7 @@ function rpStop(){
   RP.on=false;trail=[];const cb=RP.done;RP.done=null;if(cb)cb();
 }
 function startMatch(i){
-  NET.last=false;fullscreen();
+  NET.last=false;fullscreen();ZEN=false;EM.length=0;setOnline(false);
   reroll(i);curIdx=i;curBot=DB.bots[i];opp=curBot;
   bd.sk=clamp((opp.tr-600)/1400*DIFF[SET.d].k,.02,1);bd.maxSp=380+1200*bd.sk;bd.tt=0;bd.err=0;
   rpReset();score={p:0,b:0};ot=false;matchLeft=SET.m;stk=0;stl=0;paused=false;deciding=false;shakeT=0;
@@ -501,26 +628,26 @@ function walls(){
   const R=pk.r;
   if(pk.y<R){pk.y=R;pk.vy=Math.abs(pk.vy)*BN}
   else if(pk.y>H-R){pk.y=H-R;pk.vy=-Math.abs(pk.vy)*BN}
-  if(!inOpen()){
-    if(pk.x<R){pk.x=R;pk.vx=Math.abs(pk.vx)*BN}
-    else if(pk.x>W-R){pk.x=W-R;pk.vx=-Math.abs(pk.vx)*BN}
-  }
+  const op=inOpen();
+  if(!op||ZEN){if(pk.x<R){pk.x=R;pk.vx=Math.abs(pk.vx)*BN}} // в тренировке левая стенка закрыта
+  if(!op){if(pk.x>W-R){pk.x=W-R;pk.vx=-Math.abs(pk.vx)*BN}}
 }
 function physics(dt){
   const N=4,h=dt/N;
   for(let i=0;i<N&&phase==='play';i++){
     const k=Math.pow(FR,h);pk.vx*=k;pk.vy*=k;
     pk.x+=pk.vx*h;pk.y+=pk.vy*h;
-    hit(pk,pl);hit(pk,bd);
+    hit(pk,pl);if(!ZEN)hit(pk,bd);
     for(const q of posts)hit(pk,q);
     walls();
     const sp=Math.hypot(pk.vx,pk.vy);
     if(sp>MAXV){pk.vx*=MAXV/sp;pk.vy*=MAXV/sp}
-    if(pk.x<0&&inOpen())goal(false);
+    if(pk.x<0&&inOpen()&&!ZEN)goal(false);
     else if(pk.x>W&&inOpen())goal(true);
   }
 }
 function goal(byP){
+  if(ZEN){score.p++;shakeT=.2;SFX.goal();burst(...sc(W,H/2),40,['#ffd166','#ff7a18','#fff','#e04a4a'],700);phase='goal';phaseT=1.1;serveDir=-1;placePuck(0);ov(tx('goal'),1);return}
   if(byP)score.p++;else score.b++;
   rpSaveGoal(ot||score.p>=5||score.b>=5);
   shakeT=.45;SFX.goal();burst(...sc(byP?W:0,H/2),60,['#ffd166','#ff7a18','#fff','#3b78e0','#e04a4a'],850);
@@ -541,13 +668,13 @@ function watchdog(dt){
     stk+=dt;
     if(stk>.7){stk=0;const cx=W/2-pk.x,cy=H/2-pk.y,d=Math.hypot(cx,cy)||1;pk.vx=cx/d*320;pk.vy=cy/d*320}
   }else stk=0;
-  if(sp<12){stl+=dt;if(stl>6){stl=0;placePuck(Math.random()<.5?-1:1)}}else stl=0;
+  if(sp<12&&!ZEN){stl+=dt;if(stl>6){stl=0;placePuck(Math.random()<.5?-1:1)}}else stl=0;
 }
 function update(dt){
 for(const q of[pl,bd])if(q.sq)q.sq=Math.max(0,q.sq-dt*3.2);
   if(ovT>0){ovT-=dt;if(ovT<=0)$('ov').style.opacity=0}
-  if(NET.on)netUpd(dt);else botThink(dt);movePad(pl,dt);movePad(bd,dt);
-  if(phase==='play')rpRecord();
+  if(NET.on)netUpd(dt);else if(!ZEN)botThink(dt);movePad(pl,dt);movePad(bd,dt);
+  if(phase==='play'&&!ZEN)rpRecord();
   if(NET.on&&NET.role==='guest')return;
   if(phase==='count'){
     phaseT-=dt;
@@ -556,13 +683,13 @@ for(const q of[pl,bd])if(q.sq)q.sq=Math.max(0,q.sq-dt*3.2);
   }else if(phase==='goal'){
     phaseT-=dt;if(phaseT<=0){if(deciding){deciding=false;finish(false)}else{placePuck(serveDir);phase='play'}}
   }else if(phase==='play'){
-    matchLeft-=dt;
-    if(matchLeft<=0){timeUp();return}
+    if(ZEN)zenT+=dt;else{matchLeft-=dt;if(matchLeft<=0){timeUp();return}}
     physics(dt);
     if(phase==='play')watchdog(dt);
   }
 }
 function finish(forfeit){
+  if(ZEN){paused=false;showMenu();return}
   if(NET.on){const r=score.p>score.b?1:score.p<score.b?0:.5;netSend({t:'end',res:r});return netEnd(r,'')}
   const b=curBot,i=curIdx;
   phase='over';paused=false;ovT=0;shakeT=0;$('ov').style.opacity=0;
@@ -606,14 +733,20 @@ let AC=null,lastHitT=0,fxDirty=false;
 const setTxt=(id,s)=>{const e=$(id);if(e.textContent!==s)e.textContent=s};
 function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
 function tone(f,d,type,v,t0){if(SET.snd===0)return;const a=audio();if(!a)return;const t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
-const SFX={hit:v=>tone(260+Math.min(v,900)*.5,.09,'triangle',.14),count:()=>tone(660,.14,'sine',.16),go:()=>{tone(880,.25,'triangle',.2);tone(1320,.3,'sine',.12,.05)},goal:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.28,'triangle',.18,i*.09)),win:()=>[523,659,784,1046,784,1046,1319].forEach((f,i)=>tone(f,.3,'triangle',.18,i*.12)),lose:()=>[392,349,311,262].forEach((f,i)=>tone(f,.42,'sawtooth',.07,i*.22)),draw:()=>{tone(440,.3,'sine',.15);tone(440,.3,'sine',.12,.35)},click:()=>tone(900,.04,'square',.05)};
+const SFX={hit:v=>tone(260+Math.min(v,900)*.5,.09,'triangle',.14),count:()=>tone(660,.14,'sine',.16),go:()=>{tone(880,.25,'triangle',.2);tone(1320,.3,'sine',.12,.05)},goal:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.28,'triangle',.18,i*.09)),win:()=>[523,659,784,1046,784,1046,1319].forEach((f,i)=>tone(f,.3,'triangle',.18,i*.12)),lose:()=>[392,349,311,262].forEach((f,i)=>tone(f,.42,'sawtooth',.07,i*.22)),draw:()=>{tone(440,.3,'sine',.15);tone(440,.3,'sine',.12,.35)},click:()=>tone(900,.04,'square',.05),emo:()=>{tone(740,.07,'sine',.09);tone(988,.09,'sine',.08,.06)}};
 function fxStep(dt){if(!P.length&&!fxDirty)return;
   fc.clearRect(0,0,innerWidth,innerHeight);
   for(const p of P){p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.985;p.l-=dt*.8;p.r+=p.w*dt;fc.globalAlpha=Math.max(0,Math.min(1,p.l));fc.fillStyle=p.c;fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);fc.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);fc.restore()}
   fc.globalAlpha=1;P=P.filter(p=>p.l>0&&p.y<innerHeight+20);fxDirty=P.length>0;
 }
 function countUp(el,a,b,d){const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(a+(b-a)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-function spanify(el){el.innerHTML=el.innerHTML.split('<br>').map(p=>[...p].map((c,i)=>`<i style="animation-delay:${(i*.05).toFixed(2)}s">${c===' '?'&nbsp;':c}</i>`).join('')).join('<br>')}
+function spanify(el){
+  const seg=s=>{
+    if(L==='ar')return s.split(/(\s+)/).filter(Boolean); // арабская вязь: анимируем слова целиком
+    try{return[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s)].map(x=>x.segment)}catch(e){return[...s]}
+  };
+  el.innerHTML=el.innerHTML.split('<br>').map(p=>seg(p).map((c,i)=>`<i style="animation-delay:${(i*.05).toFixed(2)}s">${c===' '?'&nbsp;':c}</i>`).join('')).join('<br>')
+}
 function showEnd(res,before,after,diff,oppE,i){
   (res===1?SFX.win:res===0?SFX.lose:SFX.draw)();
   const e=$('end'),k=res===1?'win':res===0?'lose':'draw';
@@ -630,11 +763,11 @@ function showEnd(res,before,after,diff,oppE,i){
   else burst(innerWidth/2,innerHeight/2,20,['#3b78e0','#a9d6ea','#fff'],300);
 }
 function updHud(){
-  setTxt('hMe',pname()+' '+DB.me.e);
-  setTxt('hTime',(ot?tx('ot')+' ':'')+fmt(matchLeft)+' · '+tx('to5'));
+  setTxt('hMe',ZEN?pname():pname()+' '+DB.me.e);
+  setTxt('hTime',ZEN?tx('zen'):(ot?tx('ot')+' ':'')+fmt(matchLeft)+' · '+tx('to5'));
   const sk=score.p+':'+score.b;if(sk!==lastSc){if(lastSc)$('hScore').animate?.([{transform:'scale(1.45)'},{transform:'scale(1)'}],{duration:320});lastSc=sk}
-  setTxt('hScore',score.p+' : '+score.b);
-  setTxt('hOpp',(NET.on||NET.last)?(NET.oppNick||tx('oppName')):nm(curIdx)+' '+(opp?opp.e:''));
+  setTxt('hScore',ZEN?String(score.p):score.p+' : '+score.b);
+  setTxt('hOpp',ZEN?'':(NET.on||NET.last)?(NET.oppNick||tx('oppName')):nm(curIdx)+' '+(opp?opp.e:''));
 }
 function draw(){
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#f4efe4';ctx.fillRect(0,0,cv.width,cv.height);
@@ -644,15 +777,16 @@ function draw(){
   for(let y=14;y<H;y+=28){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
   ctx.fillStyle='#1d1d1d';ctx.fillRect(W/2-1.5,0,3,H);
   ctx.strokeStyle='#1d1d1d';ctx.lineWidth=3;ctx.beginPath();ctx.arc(W/2,H/2,70,0,7);ctx.stroke();
-  ctx.fillStyle='#3b78e0';ctx.fillRect(0,GY1,24,GH);
+  ctx.fillStyle=ZEN?'#8fb9cf':'#3b78e0';ctx.fillRect(0,GY1,24,GH);
   ctx.fillStyle='#e04a4a';ctx.fillRect(W-24,GY1,24,GH);
   ctx.strokeStyle='#111';ctx.lineWidth=5;ctx.beginPath();
   ctx.moveTo(0,GY1);ctx.lineTo(0,0);ctx.lineTo(W,0);ctx.lineTo(W,GY1);
   ctx.moveTo(0,GY2);ctx.lineTo(0,H);ctx.lineTo(W,H);ctx.lineTo(W,GY2);ctx.stroke();
+  if(ZEN){ctx.beginPath();ctx.moveTo(0,GY1);ctx.lineTo(0,GY2);ctx.stroke()}
   ctx.fillStyle='#222';for(const q of posts){ctx.beginPath();ctx.arc(q.x,q.y,8,0,7);ctx.fill()}
   const rf=RP.on&&RP.best[RP.idx];
   if(rf){pl.x=rf.px;pl.y=rf.py;pl.sq=rf.psq;bd.x=rf.bx;bd.y=rf.by;bd.sq=rf.bsq;pk.x=rf.kx;pk.y=rf.ky}
-  pug(bd,'#b97a4a',NET.on?(NET.oppNick||tx('oppName')):nm(curIdx),false);
+  if(!ZEN)pug(bd,'#b97a4a',NET.on?(NET.oppNick||tx('oppName')):nm(curIdx),false);
   pug(pl,'#f2c48d',pname(),true);
   trail.push([pk.x,pk.y]);if(trail.length>8)trail.shift();
   trail.forEach((t,j)=>{const f=(j+1)/trail.length;ctx.globalAlpha=f*.25;ctx.fillStyle='#1d1d1d';ctx.beginPath();ctx.arc(t[0],t[1],pk.r*f*.85,0,7);ctx.fill()});ctx.globalAlpha=1;
@@ -661,6 +795,7 @@ function draw(){
   ctx.strokeStyle='#d7263d';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,pk.r-4,0,7);ctx.stroke();
   ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(-5,-5,3,0,7);ctx.fill();
   ctx.restore();
+  drawEmos();
   if(RP.on){
     ctx.setTransform(DPR,0,0,DPR,0,0);
     ctx.font='bold 13px system-ui';ctx.textAlign='left';const rTxt='● '+tx('rep'),rw=Math.ceil(ctx.measureText(rTxt).width)+22;
@@ -690,11 +825,11 @@ cv.addEventListener('pointerup',stopDrag);cv.addEventListener('pointercancel',st
 addEventListener('resize',()=>{sizeFx();
   if(document.body.classList.contains('game')){
     const was=VERT;fit();
-    if(!NET.on&&was!==VERT&&phase!=='over'&&!paused){paused=true;$('pause').classList.remove('hid')}
+    if(!NET.on&&was!==VERT&&phase!=='over'&&!paused)openPause()
   }
 });
 document.addEventListener('visibilitychange',()=>{
-  if(!NET.on&&document.hidden&&(phase==='count'||phase==='play'||phase==='goal')){paused=true;$('pause').classList.remove('hid')}
+  if(!NET.on&&document.hidden&&(phase==='count'||phase==='play'||phase==='goal'))openPause()
 });
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button'))SFX.click()});
 $('play').onclick=()=>{if(saveNick(true))quick()};
@@ -705,9 +840,9 @@ $('nick').addEventListener('keydown',e=>{if(e.key==='Enter'){saveNick();e.target
 $('passOk').onclick=checkPass;
 $('passIn').addEventListener('keydown',e=>{if(e.key==='Enter'){checkPass();e.target.blur()}});
 $('passCancel').onclick=()=>{pendingNick='';$('passM').classList.add('hid');$('nick').value=DB.me.n};
-$('pz').onclick=()=>{if(NET.on)return netPzTap();if(phase==='count'||phase==='play'||phase==='goal'){paused=true;$('pause').classList.remove('hid')}};
+$('pz').onclick=()=>{if(NET.on)return netPzTap();if(phase==='count'||phase==='play'||phase==='goal')openPause()};
 $('resume').onclick=()=>{paused=false;$('pause').classList.add('hid')};
-$('surr').onclick=()=>{$('pause').classList.add('hid');finish(true)};
+$('surr').onclick=()=>{$('pause').classList.add('hid');finish(true)}; // в тренировке finish() просто возвращает в меню
 $('again').onclick=()=>{$('end').classList.add('hid');NET.last?openSearch():quick()};
 $('home').onclick=()=>{$('end').classList.add('hid');showMenu()};
 $('toSets').onclick=showSets;
@@ -717,12 +852,12 @@ $('sets').onclick=e=>{const b=e.target.closest('.seg button');if(!b)return;const
 $('reset').onclick=()=>{if(!resetArmed){resetArmed=true;$('reset').textContent=tx('resetSure');setTimeout(()=>{if(resetArmed){resetArmed=false;$('reset').textContent=tx('reset')}},3000);return}resetAll()};
 
 // ===== Онлайн v1.1.1 (протокол 1) =====
-const APP_VER='1.1.1',PROTO=1,SRCH_S=10;
+const APP_VER='1.2.0',PROTO=1,SRCH_S=10; // протокол остаётся 1: клиент 1.2 совместим с сервером 1.1.x и наоборот
 // Для теста из APK по Wi-Fi впиши сюда IP компьютера (например '192.168.1.50:3000'),
 // для работы на сервере — свой домен (например 'pug-hockey.ru'). Если пусто — берёт адрес из браузера.
 const SERVER_HOST='';
 const WS_URL=SERVER_HOST?((/^(localhost|127\.|192\.168\.|10\.|172\.)/.test(SERVER_HOST)?'ws://':'wss://')+SERVER_HOST+'/ws'):(location.protocol.startsWith('http')?(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws':'ws://localhost:3000/ws');
-const NET={ws:null,on:false,role:null,last:false,bad:0,opp:null,oppNick:'',puck:null,st:null,ap:null,ot:false,lastN:0,sendT:0,srchT:0,cdT:0,armT:0,end:0};
+const NET={ws:null,on:false,role:null,last:false,bad:0,opp:null,oppNick:'',puck:null,st:null,ap:null,ot:false,lastN:0,sendT:0,srchT:0,cdT:0,armT:0,end:0,emT:0};
 const flipN=(x,y)=>NET.role==='guest'?[1-x,1-y]:[x,y]; // Красный: поле повёрнуто на 180°, x→1-x, y→1-y
 const netSend=o=>{if(NET.ws&&NET.ws.readyState===1)NET.ws.send(JSON.stringify(o))};
 const hideSrch=()=>$('srch').classList.add('hid');
@@ -730,7 +865,7 @@ function netClose(){clearInterval(NET.cdT);clearTimeout(NET.srchT);clearTimeout(
 function netEnd(res,sub,noRep){
   if(phase==='over')return;
   phase='over';paused=false;ovT=0;shakeT=0;$('ov').style.opacity=0;$('pz').textContent=tx('pause');
-  netClose();
+  netClose();setOnline(false);
   const k=res===1?'win':res===0?'lose':'draw';
   (res===1?SFX.win:res===0?SFX.lose:SFX.draw)();
   const show=()=>{
@@ -759,12 +894,13 @@ function netMsg(m){
   else if(m.t==='pos')NET.opp=flipN(m.x,m.y);
   else if(m.t==='state'){NET.st=m;NET.puck=flipN(m.puck[0],m.puck[1])}
   else if(m.t==='end')netEnd(NET.role==='guest'?1-m.res:m.res,'');
+  else if(m.t==='emote')showEmote(false,m.id);
   else if(m.t==='opponent_left')netEnd(1,'oppSub');
   else if(m.t==='room_closed')netEnd(0,'connErr');
   else if(m.t==='incompatible'){NET.bad=1;$('sTxt').textContent=tx('incompat')}
 }
 function startOnline(){
-  fullscreen();
+  fullscreen();ZEN=false;EM.length=0;setOnline(true);
   NET.on=true;NET.opp=null;NET.puck=null;NET.st=null;NET.ap=null;NET.sendT=0;NET.lastN=0;NET.ot=false;lastN=0;shakeT=0;
   rpReset();score={p:0,b:0};ot=false;matchLeft=SET.m;stk=0;stl=0;paused=false;deciding=false;
   const PD=SET.big?42:34;
@@ -808,9 +944,123 @@ function applyNet(s){
 $('toOnline').onclick=()=>{if(saveNick(true))openSearch()};
 $('sCancel').onclick=()=>{hideSrch();netClose()};
 
+// ===== v1.2: тренировка, эмодзи, статус сервера, «что нового», «наши проекты» =====
+// Показывать окно «Что нового» и тем, кто только что установил игру (false — только тем, кто обновился)
+const WHATS_NEW_FOR_NEW_PLAYERS=true;
+const SERVER_BASE=SERVER_HOST?((/^(localhost|127\.|192\.168\.|10\.|172\.)/.test(SERVER_HOST)?'http://':'https://')+SERVER_HOST):(location.protocol.startsWith('http')?location.origin:'http://localhost:3000');
+
+// --- пауза (общая для матча и тренировки) ---
+function openPause(){$('surr').textContent=tx(ZEN?'home':'surr');paused=true;$('pause').classList.remove('hid')}
+
+// --- Тренировка: спокойный режим. Нет бота, таймера и рейтинга; левая стенка закрыта, бей в красные ворота ---
+function startZen(){
+  NET.last=false;fullscreen();ZEN=true;zenT=0;
+  curBot=null;curIdx=-1;opp=null;EM.length=0;setOnline(false);
+  rpReset();score={p:0,b:0};ot=false;matchLeft=0;stk=0;stl=0;paused=false;deciding=false;shakeT=0;
+  const PD=SET.big?42:34;
+  Object.assign(pl,{x:W*.28,y:H/2,tx:W*.28,ty:H/2,r:PD,minX:PD+4,maxX:W-PD-4}); // в тренировке можно ходить по всему полю
+  placePuck(0);
+  ['menu','board','end','pause','sets','srch','whatM','projM'].forEach(id=>$(id).classList.add('hid'));
+  document.body.classList.add('game');fit();
+  phase='play';phaseT=0;lastN=0;lastSc='';
+  ov(tx('zen'),1.4);
+}
+
+// --- Дружеские эмодзи (только в онлайне; сервер пересылает id 0..4 и ограничивает частоту) ---
+const EMOS=['👋','🙂','👍','😮','🐾'],EM=[];
+function setOnline(b){document.body.classList.toggle('online',!!b);$('emoBar').classList.add('hid')}
+function showEmote(me,id){
+  const e=EMOS[id|0];if(!e)return;
+  for(let i=EM.length-1;i>=0;i--)if(EM[i].me===me)EM.splice(i,1);
+  EM.push({me,e,t:performance.now()});
+  if(!me)SFX.emo();
+}
+function rrect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function drawEmos(){
+  if(!EM.length)return;
+  const now=performance.now();
+  ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);
+  for(let i=EM.length-1;i>=0;i--){
+    const b=EM[i],a=(now-b.t)/1000;
+    if(a>2.6){EM.splice(i,1);continue}
+    const q=b.me?pl:bd,p=toScr(q.x,q.y),k=Math.min(1,a/.2),e=1-Math.pow(1-k,3),sz=24*(.55+.45*e);
+    const x=p[0],y=p[1]-q.r*S-30-Math.min(a,1.2)*8,w=sz+20,h=sz+14;
+    ctx.globalAlpha=a>2.1?Math.max(0,1-(a-2.1)/.5):1;
+    ctx.fillStyle='#fffdf7';ctx.strokeStyle='#1d1d1b';ctx.lineWidth=2;
+    rrect(x-w/2,y-h/2,w,h,11);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x-7,y+h/2-1);ctx.lineTo(x,y+h/2+8);ctx.lineTo(x+7,y+h/2-1);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(x-7,y+h/2);ctx.lineTo(x,y+h/2+8);ctx.lineTo(x+7,y+h/2);ctx.stroke();
+    ctx.fillStyle='#000';ctx.font=sz+'px system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.e,x,y+1);
+  }
+  ctx.restore();
+}
+$('emo').onclick=e=>{e.stopPropagation();$('emoBar').classList.toggle('hid')};
+$('emoBar').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $('emoBar').classList.add('hid');
+  const now=performance.now();if(now-NET.emT<1100)return;NET.emT=now;
+  const id=+b.dataset.e;netSend({t:'emote',id});showEmote(true,id);
+};
+document.addEventListener('pointerdown',e=>{if(!$('emoBar').classList.contains('hid')&&!e.target.closest('#emoBar,#emo'))$('emoBar').classList.add('hid')});
+
+// --- Статус сервера на кнопке «Онлайн» (GET /api/stats; без ответа — значок просто скрыт) ---
+const SRV={ok:false,n:0,t:0,timer:0};
+function renderSrv(){
+  const s=$('onS');if(!s)return;
+  if(!SRV.ok){s.classList.add('hid');return}
+  $('onN').textContent=SRV.n>0?tx('onl',{n:SRV.n}):tx('onl0');
+  s.classList.remove('hid');
+}
+async function pollSrv(){
+  clearTimeout(SRV.timer);
+  const menuOn=phase==='menu'&&!document.hidden&&!$('menu').classList.contains('hid');
+  if(menuOn&&Date.now()-SRV.t>4000){
+    SRV.t=Date.now();let to=0;
+    try{
+      const c=new AbortController();to=setTimeout(()=>c.abort(),4000);
+      const r=await fetch(SERVER_BASE+'/api/stats',{cache:'no-store',signal:c.signal});
+      const j=await r.json();
+      SRV.ok=!!(j&&j.ok);SRV.n=SRV.ok?(j.online|0):0;
+    }catch(e){SRV.ok=false}
+    clearTimeout(to);renderSrv();
+  }
+  SRV.timer=setTimeout(pollSrv,SRV.ok?15000:40000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&phase==='menu')pollSrv()});
+
+// --- «Что нового» (показывается один раз после обновления) и «Наши проекты» ---
+const SEEN_KEY='mopsHockey.seen',NEWS=[['🧘','n1'],['💬','n2'],['🟢','n3'],['🌍','n4'],['⚡','n5']],NEW_LANGS='العربية · Nederlands · Tiếng Việt · ไทย · Čeština · Română';
+const markSeen=()=>{try{localStorage.setItem(SEEN_KEY,APP_VER)}catch(e){}};
+function openWhat(){
+  $('whatH').textContent=tx('newT',{v:APP_VER.split('.').slice(0,2).join('.')});
+  $('whatList').innerHTML=NEWS.map(([e,k],i)=>`<li style="animation-delay:${(.1+i*.07).toFixed(2)}s"><i>${e}</i><span>${esc(tx(k,{l:NEW_LANGS}))}</span></li>`).join('');
+  $('whatM').classList.remove('hid');
+}
+function closeWhat(){$('whatM').classList.add('hid');markSeen()}
+function maybeWhat(){
+  let seen='';try{seen=localStorage.getItem(SEEN_KEY)||''}catch(e){}
+  if(seen===APP_VER)return;
+  if(NEW_PLAYER&&!WHATS_NEW_FOR_NEW_PLAYERS){markSeen();return}
+  if(phase==='menu'&&!$('menu').classList.contains('hid'))openWhat();
+}
+const closeProj=()=>$('projM').classList.add('hid');
+$('toNew').onclick=openWhat;$('whatOk').onclick=closeWhat;
+$('whatM').addEventListener('click',e=>{if(e.target===$('whatM'))closeWhat()});
+$('toProj').onclick=()=>$('projM').classList.remove('hid');$('projOk').onclick=closeProj;
+$('projM').addEventListener('click',e=>{if(e.target===$('projM'))closeProj()});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(!$('whatM').classList.contains('hid'))closeWhat();
+  else if(!$('projM').classList.contains('hid'))closeProj();
+  else $('emoBar').classList.add('hid');
+});
+$('toZen').onclick=()=>{if(saveNick(true))startZen()};
+
 applyLang();
 showMenu();
 simBots();
+setTimeout(maybeWhat,650);
 setInterval(()=>{if(phase==='menu'){renderMenu();if(!$('board').classList.contains('hid'))renderBoard()}},1000);
 requestAnimationFrame(loop);
 </script>
