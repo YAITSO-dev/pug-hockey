@@ -855,7 +855,7 @@ $('reset').onclick=()=>{if(!resetArmed){resetArmed=true;$('reset').textContent=t
 const APP_VER='1.2.0',PROTO=1,SRCH_S=10; // протокол остаётся 1: клиент 1.2 совместим с сервером 1.1.x и наоборот
 // Для теста из APK по Wi-Fi впиши сюда IP компьютера (например '192.168.1.50:3000'),
 // для работы на сервере — свой домен (например 'pug-hockey.ru'). Если пусто — берёт адрес из браузера.
-const SERVER_HOST='';
+const SERVER_HOST='magic-lion-0150.a.tuna.free';
 const WS_URL=SERVER_HOST?((/^(localhost|127\.|192\.168\.|10\.|172\.)/.test(SERVER_HOST)?'ws://':'wss://')+SERVER_HOST+'/ws'):(location.protocol.startsWith('http')?(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws':'ws://localhost:3000/ws');
 const NET={ws:null,on:false,role:null,last:false,bad:0,opp:null,oppNick:'',puck:null,st:null,ap:null,ot:false,lastN:0,sendT:0,srchT:0,cdT:0,armT:0,end:0,emT:0};
 const flipN=(x,y)=>NET.role==='guest'?[1-x,1-y]:[x,y]; // Красный: поле повёрнуто на 180°, x→1-x, y→1-y
