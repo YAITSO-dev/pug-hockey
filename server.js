@@ -1,46 +1,51 @@
-// Pug Hockey — мини-сервер v1.2.0 (протокол 1)
+// Pug Hockey — мини-сервер v1.3.1 (протокол 1)
 // Запуск: npm i ws && node server.js  →  http://localhost:3000
 //
-// Протокол не менялся: клиенты 1.1.x и 1.2 работают с этим сервером вместе.
+// Протокол не менялся: клиенты 1.1.x, 1.2.x и 1.3 работают с этим сервером вместе.
 // Переменные окружения (все необязательные):
 //   PORT=3000        порт
 //   MAX_PER_IP=20    сколько одновременных соединений можно с одного IP
 //   TRUST_PROXY=1    брать IP из X-Forwarded-For (если сервер стоит за nginx / Caddy / Cloudflare)
 //
-// Что нового в 1.2:
-//   • не падает от мусора: пустой/некорректный JSON, ошибки сокета, непойманные исключения
-//   • heartbeat: «мёртвые» соединения (метро, смена сети) вычищаются за ~30 сек, даже из очереди поиска
-//   • защита: лимит размера сообщения, лимит частоты, лимит соединений с одного IP, таймаут «hello»
-//   • в матч не попадает игрок, чей сокет уже умер, пока он стоял в очереди
-//   • эмодзи в онлайн-матче: сервер пересылает id 0..4 соопернику (не чаще раза в секунду)
-//   • GET /api/stats и /health: счётчики для статуса на кнопке «Онлайн» и для мониторинга
-//   • аккуратная остановка по Ctrl+C / SIGTERM
+// Что нового в 1.3:
+//   • приватные комнаты по коду (3 цифры + 1 заглавная латинская буква, например 482K)
+//   • сообщения create_private, join_private, cancel_private → private_created / private_error
+//   • приватные матчи помечаются флагом private: true (не влияют на ELO и не смешиваются с очередью)
+//   • автоочистка ожидающих приватных комнат через 5 минут и при отключении создателя
+//   • антиспам-лимиты на создание/вход в приватные комнаты и поле privateRooms в /api/stats
 const http = require('http');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { WebSocketServer } = require('ws');
 
-const APP = '1.2.0';
+const APP = '1.3.1';
 const PROTOCOL = 1;
 const PORT = Number(process.env.PORT) || 3000;
 const MAX_PER_IP = Number(process.env.MAX_PER_IP) || 20;
 const TRUST_PROXY = process.env.TRUST_PROXY === '1';
 
-const SEARCH_MS = 10000;  // сколько ждём второго игрока
-const IDLE_MS = 6000;     // молчание в матче дольше этого = обрыв (лимит 3–5 сек)
-const HELLO_MS = 5000;    // первое сообщение {app, protocol} должно прийти за это время
-const PING_MS = 15000;    // WebSocket ping: нет pong за целый цикл — соединение мёртвое
+const SEARCH_MS = 10000;       // сколько ждём второго игрока в случайном поиске
+const IDLE_MS = 6000;          // молчание в матче дольше этого = обрыв
+const HELLO_MS = 5000;         // первое сообщение {app, protocol} должно прийти за это время
+const PING_MS = 15000;         // WebSocket ping: нет pong за целый цикл — соединение мёртвое
 const TICK_MS = 500;
-const MAX_PAYLOAD = 2048; // байт на одно сообщение (штатные ~150)
-const RATE_LIMIT = 300;   // сообщений/сек (штатно до ~125: pos + state по 60 раз в секунду)
-const EMOTE_MS = 1000;    // минимальная пауза между эмодзи одного игрока
-const EMOTES = 5;         // допустимые id эмодзи: 0..4
+const MAX_PAYLOAD = 2048;      // байт на одно сообщение (штатные ~150)
+const RATE_LIMIT = 300;        // сообщений/сек (штатно до ~125: pos + state по 60 раз в секунду)
+const EMOTE_MS = 1000;         // минимальная пауза между эмодзи одного игрока
+const EMOTES = 6;              // допустимые id эмодзи: 0..5 (5 = "Привет!")
 
-const queue = [];         // игроки в поиске
-const rooms = new Set();  // активные комнаты { host, guest }
+const PRIVATE_CODE_RE = /^\d{3}[A-Z]$/;
+const PRIVATE_TTL_MS = 5 * 60 * 1000; // ожидание приватной комнаты: максимум 5 минут
+const PRIVATE_CMD_MS = 800;           // пауза между create_private / join_private одного игрока
+const MAX_PRIVATE_PER_IP = 3;         // максимум ожидающих приватных комнат с одного IP
+const MAX_PRIVATE_ROOMS = 500;        // общий лимит ожидающих приватных комнат
+
+const queue = [];                // игроки в случайном поиске
+const rooms = new Set();         // активные комнаты { host, guest, private, code }
+const privateRooms = new Map();  // ожидающие приватные комнаты: code -> { code, host, ip, createdAt, timer }
 const ipCount = new Map();
-const stats = { since: Date.now(), matches: 0, botFallbacks: 0, rejected: 0 };
+const stats = { since: Date.now(), matches: 0, privateMatches: 0, botFallbacks: 0, rejected: 0 };
 
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const ipOf = req => {
@@ -75,11 +80,13 @@ const server = http.createServer((req, res) => {
       ok: true,
       app: APP,
       protocol: PROTOCOL,
-      online: wss.clients.size,      // подключённых игроков (соединение живёт только пока идёт поиск или матч)
+      online: wss.clients.size,      // подключённых игроков (поиск, ожидание комнаты или матч)
       searching: queue.length,
       playing: rooms.size * 2,
       rooms: rooms.size,
-      matches: stats.matches,        // матчей с момента запуска
+      privateRooms: privateRooms.size, // ожидающие приватные комнаты по коду
+      matches: stats.matches,        // случайных матчей с момента запуска
+      privateMatches: stats.privateMatches,
       botFallbacks: stats.botFallbacks,
       uptime: Math.round(process.uptime()),
     }));
@@ -90,10 +97,58 @@ const server = http.createServer((req, res) => {
 
 const wss = new WebSocketServer({ server, path: '/ws', maxPayload: MAX_PAYLOAD });
 
-const clamp01 = v => Math.min(1, Math.max(0, Number(v) || 0));
+const fin = (v, d = 0) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
+const clamp01 = v => Math.min(1, Math.max(0, fin(v)));
+const clampElo = v => Math.max(100, Math.min(5000, Math.round(Number(v) || 1000)));
 const send = (p, o) => { if (p && p.ws.readyState === 1) p.ws.send(JSON.stringify(o)); };
 const other = (room, p) => (room.host === p ? room.guest : room.host);
 const cleanNick = s => (typeof s === 'string' ? s.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 18) : '');
+const normalizeCode = s => (typeof s === 'string' ? s.replace(/\s+/g, '').toUpperCase() : '');
+
+function isCodeInUse(code) {
+  if (privateRooms.has(code)) return true;
+  for (const room of rooms) {
+    if (room.code === code) return true;
+  }
+  return false;
+}
+
+function genPrivateCode() {
+  for (let i = 0; i < 64; i++) {
+    const digits = String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+    const letter = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+    const code = digits + letter;
+    if (!isCodeInUse(code)) return code;
+  }
+  // запасной детерминированный перебор, если пространство почти заполнено
+  for (let n = 0; n < 1000; n++) {
+    const digits = String(n).padStart(3, '0');
+    for (let l = 0; l < 26; l++) {
+      const code = digits + String.fromCharCode(65 + l);
+      if (!isCodeInUse(code)) return code;
+    }
+  }
+  return null;
+}
+
+function countPrivateByIp(ip) {
+  let c = 0;
+  for (const entry of privateRooms.values()) {
+    if (entry.ip === ip) c++;
+  }
+  return c;
+}
+
+function deletePrivateRoom(code, notifyHost, reason) {
+  if (!code) return;
+  const entry = privateRooms.get(code);
+  if (!entry) return;
+  privateRooms.delete(code);
+  clearTimeout(entry.timer);
+  entry.timer = null;
+  if (entry.host.privateCode === code) entry.host.privateCode = null;
+  if (notifyHost) send(entry.host, { t: 'private_error', reason: reason || 'expired' });
+}
 
 function unqueue(p) {
   const i = queue.indexOf(p);
@@ -102,33 +157,48 @@ function unqueue(p) {
   p.timer = null;
 }
 
-function makeRoom(host, guest) {
-  const room = { host, guest };
+function makeRoom(host, guest, opts = {}) {
+  const isPrivate = !!opts.private;
+  const code = isPrivate ? (opts.code || null) : null;
+  const room = { host, guest, ended: false, rematch: new Set(), private: isPrivate, code };
   rooms.add(room);
-  stats.matches++;
+  if (isPrivate) stats.privateMatches++; else stats.matches++;
   host.room = guest.room = room;
   host.seen = guest.seen = Date.now();
-  send(host, { t: 'match_found', role: 'host', color: 'blue', nick: guest.nick || '' });
-  send(guest, { t: 'match_found', role: 'guest', color: 'red', nick: host.nick || '' });
+  send(host, { t: 'match_found', role: 'host', color: 'blue', nick: guest.nick || '', elo: guest.elo || 1000, private: isPrivate, ...(code ? { code } : {}) });
+  send(guest, { t: 'match_found', role: 'guest', color: 'red', nick: host.nick || '', elo: host.elo || 1000, private: isPrivate, ...(code ? { code } : {}) });
 }
 
 // Закрыть комнату из-за выхода, обрыва или таймаута: второму уходит opponent_left
 function closeRoom(room, who, reason) {
   if (!rooms.delete(room)) return;
   room.host.room = room.guest.room = null;
+  if (room.ended) {
+    send(other(room, who), { t: 'rematch_no' });
+    return;
+  }
   if (reason === 'timeout') send(who, { t: 'room_closed', reason });
   send(other(room, who), { t: 'opponent_left', reason });
 }
 
-// Контроль обрыва в матче: нет пакетов дольше IDLE_MS → комнату закрываем
+// Контроль обрыва в матче и автоочистка просроченных приватных комнат
 setInterval(() => {
   const now = Date.now();
-  for (const room of rooms)
+  for (const room of rooms) {
+    if (room.ended) continue;
     for (const p of [room.host, room.guest])
       if (now - p.seen > IDLE_MS) { closeRoom(room, p, 'timeout'); break; }
+  }
+  for (const [code, entry] of privateRooms) {
+    if (entry.host.ws.readyState !== 1) {
+      deletePrivateRoom(code, false, 'disconnect');
+    } else if (now - entry.createdAt >= PRIVATE_TTL_MS) {
+      deletePrivateRoom(code, true, 'expired');
+    }
+  }
 }, TICK_MS);
 
-// Heartbeat: браузер отвечает на ping сам. Нет pong за целый цикл — сокет мёртв (например, телефон ушёл из сети).
+// Heartbeat: браузер отвечает на ping сам. Нет pong за целый цикл — сокет мёртв.
 const heartbeat = setInterval(() => {
   for (const ws of wss.clients) {
     if (ws.isAlive === false) { ws.terminate(); continue; }
@@ -138,7 +208,7 @@ const heartbeat = setInterval(() => {
 }, PING_MS);
 
 wss.on('connection', (ws, req) => {
-  ws.on('error', () => {}); // без обработчика ошибка сокета (битый кадр, обрыв) могла бы уронить весь процесс
+  ws.on('error', () => {});
 
   const ip = ipOf(req);
   const n = ipCount.get(ip) || 0;
@@ -152,8 +222,8 @@ wss.on('connection', (ws, req) => {
   ws.on('pong', () => { ws.isAlive = true; });
 
   const p = {
-    ws, seen: Date.now(), room: null, timer: null, hello: false, nick: '',
-    winT: Date.now(), winN: 0, over: 0, emoteAt: 0,
+    ws, seen: Date.now(), room: null, privateCode: null, timer: null, hello: false, nick: '', elo: 1000,
+    winT: Date.now(), winN: 0, over: 0, emoteAt: 0, privAt: 0, ip,
   };
   const helloT = setTimeout(() => { if (!p.hello) ws.close(1008, 'hello timeout'); }, HELLO_MS);
 
@@ -170,7 +240,7 @@ wss.on('connection', (ws, req) => {
 
     let m;
     try { m = JSON.parse(raw.toString()); } catch { return; }
-    if (!m || typeof m !== 'object' || Array.isArray(m)) return; // null, числа, строки, массивы
+    if (!m || typeof m !== 'object' || Array.isArray(m)) return;
 
     // Первое сообщение: { app, protocol } — проверка совместимости
     if (!p.hello) {
@@ -187,8 +257,11 @@ wss.on('connection', (ws, req) => {
     const room = p.room;
     switch (m.t) {
       case 'find': {
-        if (room || queue.includes(p)) break;
+        if (room && room.ended) closeRoom(room, p, 'leave');
+        if (p.privateCode) deletePrivateRoom(p.privateCode, false, 'cancelled');
+        if (p.room || queue.includes(p)) break;
         p.nick = cleanNick(m.nick);
+        p.elo = clampElo(m.elo);
         // первый живой в очереди — хост (Синий); умершие сокеты пропускаем
         let host = null;
         while (queue.length && !host) {
@@ -198,12 +271,92 @@ wss.on('connection', (ws, req) => {
           if (c.ws.readyState === 1) host = c;
         }
         if (host) {
-          makeRoom(host, p);
+          makeRoom(host, p, { private: false });
         } else {
           queue.push(p);
           send(p, { t: 'queued', sec: SEARCH_MS / 1000 });
           p.timer = setTimeout(() => { unqueue(p); stats.botFallbacks++; send(p, { t: 'start_bot' }); }, SEARCH_MS);
         }
+        break;
+      }
+
+      case 'create_private': {
+        if (p.seen - p.privAt < PRIVATE_CMD_MS) {
+          send(p, { t: 'private_error', reason: 'rate_limit' });
+          break;
+        }
+        p.privAt = p.seen;
+        if (room && room.ended) closeRoom(room, p, 'leave');
+        if (p.room) {
+          send(p, { t: 'private_error', reason: 'already_in_room' });
+          break;
+        }
+        unqueue(p);
+        if (p.privateCode) deletePrivateRoom(p.privateCode, false, 'replaced');
+        if (privateRooms.size >= MAX_PRIVATE_ROOMS || countPrivateByIp(ip) >= MAX_PRIVATE_PER_IP) {
+          stats.rejected++;
+          send(p, { t: 'private_error', reason: 'limit' });
+          break;
+        }
+        const code = genPrivateCode();
+        if (!code) {
+          send(p, { t: 'private_error', reason: 'limit' });
+          break;
+        }
+        p.nick = cleanNick(m.nick);
+        p.elo = clampElo(m.elo);
+        const timer = setTimeout(() => deletePrivateRoom(code, true, 'expired'), PRIVATE_TTL_MS);
+        privateRooms.set(code, { code, host: p, ip, createdAt: p.seen, timer });
+        p.privateCode = code;
+        send(p, { t: 'private_created', code, ttl: PRIVATE_TTL_MS / 1000 });
+        break;
+      }
+
+      case 'join_private': {
+        if (p.seen - p.privAt < PRIVATE_CMD_MS) {
+          send(p, { t: 'private_error', reason: 'rate_limit' });
+          break;
+        }
+        p.privAt = p.seen;
+        const code = normalizeCode(m.code);
+        if (!PRIVATE_CODE_RE.test(code)) {
+          send(p, { t: 'private_error', reason: 'invalid_code' });
+          break;
+        }
+        if (room && room.ended) closeRoom(room, p, 'leave');
+        if (p.room) {
+          send(p, { t: 'private_error', reason: 'already_in_room' });
+          break;
+        }
+        const entry = privateRooms.get(code);
+        if (!entry) {
+          // Проверяем, не занята ли уже эта комната активным матчем
+          let full = false;
+          for (const r of rooms) { if (r.code === code) { full = true; break; } }
+          send(p, { t: 'private_error', reason: full ? 'full' : 'not_found' });
+          break;
+        }
+        if (entry.host === p) {
+          send(p, { t: 'private_error', reason: 'self_join' });
+          break;
+        }
+        if (entry.host.ws.readyState !== 1) {
+          deletePrivateRoom(code, false, 'disconnect');
+          send(p, { t: 'private_error', reason: 'not_found' });
+          break;
+        }
+        unqueue(p);
+        if (p.privateCode) deletePrivateRoom(p.privateCode, false, 'cancelled');
+        p.nick = cleanNick(m.nick);
+        p.elo = clampElo(m.elo);
+        const host = entry.host;
+        deletePrivateRoom(code, false, 'started');
+        makeRoom(host, p, { private: true, code });
+        break;
+      }
+
+      case 'cancel_private': {
+        if (p.privateCode) deletePrivateRoom(p.privateCode, false, 'cancelled');
         break;
       }
 
@@ -215,10 +368,10 @@ wss.on('connection', (ws, req) => {
         if (room && room.host === p) send(room.guest, {
           t: 'state',
           puck: [clamp01(m.puck?.[0]), clamp01(m.puck?.[1])],
-          sc: { p: Number(m.sc?.p) || 0, b: Number(m.sc?.b) || 0 },
+          sc: { p: fin(m.sc?.p), b: fin(m.sc?.b) },
           ph: ['count', 'play', 'goal'].includes(m.ph) ? m.ph : 'play',
-          pt: Number(m.pt) || 0,
-          left: Number(m.left) || 0,
+          pt: fin(m.pt),
+          left: fin(m.left),
           ot: !!m.ot,
         });
         break;
@@ -231,13 +384,32 @@ wss.on('connection', (ws, req) => {
         break;
       }
 
-      case 'end': // хост доиграл матч: передаём результат и закрываем комнату без opponent_left
-        if (room && room.host === p) {
+      case 'end': // хост доиграл матч: передаём результат и ждём возможного реванша
+        if (room && room.host === p && !room.ended) {
+          room.ended = true;
+          room.rematch.clear();
           send(room.guest, { t: 'end', res: [0, 0.5, 1].includes(m.res) ? m.res : 0.5 });
-          rooms.delete(room);
-          room.host.room = room.guest.room = null;
         }
         break;
+
+      case 'rematch': { // запрос реванша после матча
+        if (!room || !room.ended) break;
+        room.rematch.add(p);
+        if (room.rematch.size >= 2) {
+          room.ended = false;
+          room.rematch.clear();
+          if (room.private) stats.privateMatches++; else stats.matches++;
+          // меняем стороны для честности в реванше
+          const oldHost = room.host;
+          room.host = room.guest;
+          room.guest = oldHost;
+          room.host.seen = room.guest.seen = Date.now();
+          const meta = { private: !!room.private, ...(room.code ? { code: room.code } : {}) };
+          send(room.host, { t: 'match_found', role: 'host', color: 'blue', nick: room.guest.nick || '', elo: room.guest.elo || 1000, ...meta });
+          send(room.guest, { t: 'match_found', role: 'guest', color: 'red', nick: room.host.nick || '', elo: room.host.elo || 1000, ...meta });
+        }
+        break;
+      }
 
       case 'leave': // сдача
         if (room) closeRoom(room, p, 'leave');
@@ -250,6 +422,7 @@ wss.on('connection', (ws, req) => {
     const left = (ipCount.get(ip) || 1) - 1;
     if (left > 0) ipCount.set(ip, left); else ipCount.delete(ip);
     unqueue(p);
+    if (p.privateCode) deletePrivateRoom(p.privateCode, false, 'disconnect');
     if (p.room) closeRoom(p.room, p, 'disconnect');
   });
 });
@@ -276,6 +449,7 @@ function getLocalIP() {
 function shutdown(sig) {
   log(`${sig}: останавливаюсь`);
   clearInterval(heartbeat);
+  for (const [code] of privateRooms) deletePrivateRoom(code, false, 'shutdown');
   for (const ws of wss.clients) { try { ws.close(1001, 'server restart'); } catch { /* уже закрыт */ } }
   wss.close();
   server.close(() => process.exit(0));
