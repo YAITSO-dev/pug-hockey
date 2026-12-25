@@ -6,10 +6,13 @@
 <meta name="theme-color" content="#f4efe4">
 <title>Pug Hockey</title>
 <meta name="claude:search" content="Pug Hockey: a mobile air hockey game where pugs play one-on-one against bots or online opponents. ELO ratings, a live leaderboard where bots keep playing each other, a calm practice mode, friendly emotes in online matches, a What’s new window, links to the author’s other games, and twenty-three interface languages including English, Russian, Chinese, Spanish, German, French, Portuguese, Arabic, Dutch, Vietnamese, Thai, Czech and Romanian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 input{user-select:text;-webkit-user-select:text}
-html,body{height:100%;background:#f4efe4;color:#1d1d1b;font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
+html,body{height:100%;background:#f4efe4;color:#1d1d1b;font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans Devanagari","Noto Sans Arabic","Noto Sans Thai",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
 .hid{display:none!important}
 .scr{position:fixed;inset:0;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 12px) calc(16px + env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) calc(16px + env(safe-area-inset-left,0px));background:#f4efe4 repeating-linear-gradient(transparent 0 27px,#d3dde6 27px 28px)}
 #langs{display:flex;gap:6px;max-width:560px;margin:0 auto 10px;flex-wrap:wrap;justify-content:flex-end}
@@ -72,7 +75,7 @@ body.game #c{display:block}
 @media (orientation:portrait){.hl,.hr{font-size:13px}#hScore{font-size:20px}#hTime{font-size:11px}#pz{padding:6px 8px;font-size:13px}}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.seg button{flex:1 1 30%;padding:10px 6px;border:1.5px solid #1d1d1b;border-radius:6px;background:#fffdf7;font-weight:700;font-size:14px}.seg button.on{background:#1d1d1b;color:#fff}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes drop{from{opacity:0;transform:translateY(-34px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes bounceIn{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
 @keyframes fall{0%{opacity:0;transform:translateY(-44px) rotate(-6deg)}60%{opacity:1;transform:translateY(6px) rotate(2deg)}100%{transform:none}}
@@ -84,7 +87,7 @@ body.game #c{display:block}
 .scr:not(.hid)>*:nth-child(3){animation-delay:.12s}
 .scr:not(.hid)>*:nth-child(n+4){animation-delay:.18s}
 .hero img{animation:zoom 1.6s ease-out backwards}
-h1 i{display:inline-block;font-style:normal;animation:drop .6s cubic-bezier(.2,1.4,.4,1) backwards}
+h1 i{display:inline-block;font-style:normal;opacity:1;transform:none;animation:drop .32s cubic-bezier(.22,1,.36,1) both}
 .modal:not(.hid) .box{animation:rise .4s cubic-bezier(.2,.8,.2,1) backwards}
 .modal:not(.hid) .sc{animation:bounceIn .6s .25s backwards}
 .late{opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s}
@@ -140,7 +143,7 @@ button{touch-action:manipulation}
 #play{position:relative;overflow:hidden}
 #play:after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-100%);animation:sweep 3.2s ease-in-out 1s infinite;pointer-events:none}
 @keyframes sweep{0%{transform:translateX(-100%)}55%,100%{transform:translateX(230%)}}
-@media (prefers-reduced-motion:reduce){.scr:not(.hid),.modal:not(.hid){animation:none}#play:after{animation:none;display:none}}
+@media (prefers-reduced-motion:reduce){.scr:not(.hid),.modal:not(.hid),h1 i{animation:none;opacity:1;transform:none}#play:after{animation:none;display:none}}
 /* modals scroll instead of clipping on short landscape screens */
 .modal{overflow-y:auto;padding:16px}
 .box{margin:auto}
@@ -248,6 +251,21 @@ body.game.online #emo{display:block}
   .daily-title{font-size:14px}
   .daily-desc{font-size:12px}
 }
+
+#langs button[data-l="hi"],#setLangs button[data-l="hi"]{font-family:"Noto Sans Devanagari","Kohinoor Devanagari","Mangal",sans-serif}
+#langs button[data-l="ar"],#setLangs button[data-l="ar"]{font-family:"Noto Sans Arabic","Segoe UI","Tahoma",sans-serif;direction:rtl}
+#langs button[data-l="th"],#setLangs button[data-l="th"]{font-family:"Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif}
+.quick-sets{max-width:560px;margin:10px auto 0;padding:10px 12px;background:#fffdf7;border:1.5px solid #1d1d1b;border-radius:6px}
+.quick-sets .lbl{font-size:12px;margin-bottom:4px}
+.quick-sets .seg{margin:2px 0 8px}
+.quick-sets .seg:last-child{margin-bottom:0}
+.quick-sets .seg button{padding:7px 4px;font-size:12px;flex:1 1 22%}
+#toOnline.soon{opacity:.78}
+.dot.off{background:#9e9e9e;box-shadow:none;animation:none}
+@media (orientation:landscape) and (max-height:520px){
+  .rcol .quick-sets{max-width:none;margin:6px 0 0;padding:6px 8px}
+  .rcol .quick-sets .seg button{padding:5px 2px;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -267,6 +285,12 @@ body.game.online #emo{display:block}
       <div><span data-t="games"></span><b id="sG">0</b></div>
       <div><span data-t="wl"></span><b id="sWL">0 / 0</b></div>
     </div>
+  </div>
+  <div class="quick-sets">
+    <div class="lbl" data-t="diff"></div>
+    <div class="seg" data-s="d"><button data-v="kids" data-t="dKids"></button><button data-v="easy" data-t="dEasy"></button><button data-v="normal" data-t="dNormal"></button><button data-v="hard" data-t="dHard"></button></div>
+    <div class="lbl" data-t="paddle"></div>
+    <div class="seg" data-s="big"><button data-v="0" data-t="pNorm"></button><button data-v="1" data-t="pBig"></button></div>
   </div>
   <button id="play" class="big" data-t="play"></button>
   <button id="dailyBtn" class="daily-card" type="button">
@@ -397,8 +421,8 @@ NAMES.th=['โดนัท','เทียปา','ปาท่องโก๋','
 NAMES.cs=['Preclík','Tyapa','Kobliha','Raketa','Hrabě','Baron','Párek','Rohlík','Koláček','Bábovka','Palačinka','Trdelník'];
 NAMES.ro=['Covrig','Tyapa','Gogoașă','Rachetă','Conte','Baron','Cârnat','Pâinică','Biscuit','Cornuleț','Clătită','Papanași'];
 const T={
-ru:{title:'МОПСОВЫЙ<br>ХОККЕЙ',sub:'Один на один с ботами',nick:'Ник',ok:'OK',elo:'ELO',rank:'Место',games:'Матчи',wl:'В / П',play:'Играть',board:'Таблица лидеров',hint:'Синие ворота твои, бей в красные. Двигай мопса пальцем по своей половине.<br>Рейтинг и ники сохраняются только на этом телефоне.',back:'Назад',boardT:'Таблица',live:'обновляется',feedH:'Последние матчи',noFeed:'Матчей пока нет.',pause:'Пауза',resume:'Продолжить',surr:'Сдаться',again:'Ещё матч',home:'В меню',you:'Ты',ot:'ОВЕРТАЙМ',go:'ГО!',goal:'ГОЛ!',conc:'Пропущено',win:'Победа',lose:'Поражение',draw:'Ничья',rating:'Рейтинг',opp:'Соперник',rot:'Поверни телефон боком',min2:'Минимум 2 символа',badNick:'Ник не подходит, выбери другой.',botNick:'Так зовут бота, выбери другое имя.',def:'Игрок',wins:['победа','победы','побед'],losses:['поражение','поражения','поражений'],fBot:'{a} обыграл {b}',fWin:'Ты обыграл {b} {s}',fLose:'Ты проиграл {b} {s}',fDraw:'Ничья с {b} {s}'},
-en:{title:'PUG<br>HOCKEY',sub:'One on one against bots',nick:'Nickname',ok:'OK',elo:'ELO',rank:'Rank',games:'Games',wl:'W / L',play:'Play',board:'Leaderboard',hint:'Blue goal is yours, shoot into the red one. Drag your pug with your finger on your half.<br>Ratings and nicknames are saved on this phone only.',back:'Back',boardT:'Leaderboard',live:'live',feedH:'Recent matches',noFeed:'No matches yet.',pause:'Pause',resume:'Resume',surr:'Forfeit',again:'Play again',home:'Menu',you:'You',ot:'OVERTIME',go:'GO!',goal:'GOAL!',conc:'Conceded',win:'Victory',lose:'Defeat',draw:'Draw',rating:'Rating',opp:'Opponent',rot:'Turn your phone sideways',min2:'At least 2 characters',badNick:'That nickname is not allowed.',botNick:'That is a bot name, pick another.',def:'Player',wins:['win','wins'],losses:['loss','losses'],fBot:'{a} beat {b}',fWin:'You beat {b} {s}',fLose:'You lost to {b} {s}',fDraw:'Draw with {b} {s}'},
+ru:{title:'МОПСОВЫЙ<br>ХОККЕЙ',sub:'Один на один с ботами',nick:'Ник',ok:'OK',elo:'ELO',rank:'Место',games:'Матчи',wl:'В / П',play:'Играть',board:'Таблица лидеров',hint:'Синие ворота твои, бей в красные. Двигай мопса мышью или пальцем по своей половине.<br>Рейтинг и ники сохраняются только на этом устройстве.',back:'Назад',boardT:'Таблица',live:'обновляется',feedH:'Последние матчи',noFeed:'Матчей пока нет.',pause:'Пауза',resume:'Продолжить',surr:'Сдаться',again:'Ещё матч',home:'В меню',you:'Ты',ot:'ОВЕРТАЙМ',go:'ГО!',goal:'ГОЛ!',conc:'Пропущено',win:'Победа',lose:'Поражение',draw:'Ничья',rating:'Рейтинг',opp:'Соперник',rot:'Поверни телефон боком',min2:'Минимум 2 символа',badNick:'Ник не подходит, выбери другой.',botNick:'Так зовут бота, выбери другое имя.',def:'Игрок',wins:['победа','победы','побед'],losses:['поражение','поражения','поражений'],fBot:'Победа: {a} vs {b}',fWin:'Победа над игроком {b} · {s}',fLose:'Поражение от игрока {b} · {s}',fDraw:'Ничья с игроком {b} · {s}'},
+en:{title:'PUG<br>HOCKEY',sub:'One on one against bots',nick:'Nickname',ok:'OK',elo:'ELO',rank:'Rank',games:'Games',wl:'W / L',play:'Play',board:'Leaderboard',hint:'Blue goal is yours, shoot into the red one. Move your pug with your mouse or finger on your half.<br>Ratings and nicknames are saved on this device only.',back:'Back',boardT:'Leaderboard',live:'live',feedH:'Recent matches',noFeed:'No matches yet.',pause:'Pause',resume:'Resume',surr:'Forfeit',again:'Play again',home:'Menu',you:'You',ot:'OVERTIME',go:'GO!',goal:'GOAL!',conc:'Conceded',win:'Victory',lose:'Defeat',draw:'Draw',rating:'Rating',opp:'Opponent',rot:'Turn your phone sideways',min2:'At least 2 characters',badNick:'That nickname is not allowed.',botNick:'That is a bot name, pick another.',def:'Player',wins:['win','wins'],losses:['loss','losses'],fBot:'{a} beat {b}',fWin:'You beat {b} {s}',fLose:'You lost to {b} {s}',fDraw:'Draw with {b} {s}'},
 zh:{title:'哈巴狗<br>冰球',sub:'与机器人一对一',nick:'昵称',ok:'确定',elo:'ELO',rank:'排名',games:'场次',wl:'胜 / 负',play:'开始',board:'排行榜',hint:'蓝色球门是你的，射向红色球门。用手指在自己的半场拖动哈巴狗。<br>积分和昵称只保存在这部手机上。',back:'返回',boardT:'排行榜',live:'实时',feedH:'最近比赛',noFeed:'还没有比赛。',pause:'暂停',resume:'继续',surr:'认输',again:'再来一局',home:'菜单',you:'你',ot:'加时',go:'开始!',goal:'进球!',conc:'失球',win:'胜利',lose:'失败',draw:'平局',rating:'积分',opp:'对手',rot:'请横向握持手机',min2:'至少 2 个字符',badNick:'这个昵称不可用。',botNick:'这是机器人的名字，换一个。',def:'玩家',wins:'胜',losses:'负',fBot:'{a} 战胜 {b}',fWin:'你战胜了 {b} {s}',fLose:'你输给了 {b} {s}',fDraw:'与 {b} 平局 {s}'},
 es:{title:'HOCKEY<br>DE PUGS',sub:'Uno contra uno con bots',nick:'Apodo',ok:'OK',elo:'ELO',rank:'Puesto',games:'Partidas',wl:'G / P',play:'Jugar',board:'Clasificación',hint:'La portería azul es tuya, dispara a la roja. Arrastra tu pug con el dedo en tu mitad.<br>Las puntuaciones y los apodos se guardan solo en este teléfono.',back:'Atrás',boardT:'Clasificación',live:'en vivo',feedH:'Últimas partidas',noFeed:'Todavía no hay partidas.',pause:'Pausa',resume:'Seguir',surr:'Rendirse',again:'Otra partida',home:'Menú',you:'Tú',ot:'PRÓRROGA',go:'¡YA!',goal:'¡GOL!',conc:'Encajado',win:'Victoria',lose:'Derrota',draw:'Empate',rating:'Puntuación',opp:'Rival',rot:'Gira el teléfono',min2:'Mínimo 2 caracteres',badNick:'Ese apodo no está permitido.',botNick:'Ese es el nombre de un bot, elige otro.',def:'Jugador',wins:['victoria','victorias'],losses:['derrota','derrotas'],fBot:'{a} venció a {b}',fWin:'Venciste a {b} {s}',fLose:'Perdiste con {b} {s}',fDraw:'Empate con {b} {s}'},
 de:{title:'MOPS<br>HOCKEY',sub:'Eins gegen eins gegen Bots',nick:'Name',ok:'OK',elo:'ELO',rank:'Platz',games:'Spiele',wl:'S / N',play:'Spielen',board:'Rangliste',hint:'Das blaue Tor gehört dir, schieß ins rote. Zieh deinen Mops mit dem Finger auf deiner Hälfte.<br>Wertungen und Namen werden nur auf diesem Handy gespeichert.',back:'Zurück',boardT:'Rangliste',live:'live',feedH:'Letzte Spiele',noFeed:'Noch keine Spiele.',pause:'Pause',resume:'Weiter',surr:'Aufgeben',again:'Nochmal',home:'Menü',you:'Du',ot:'VERLÄNGERUNG',go:'LOS!',goal:'TOR!',conc:'Gegentor',win:'Sieg',lose:'Niederlage',draw:'Unentschieden',rating:'Wertung',opp:'Gegner',rot:'Dreh das Handy quer',min2:'Mindestens 2 Zeichen',badNick:'Dieser Name ist nicht erlaubt.',botNick:'Das ist ein Bot-Name, wähle einen anderen.',def:'Spieler',wins:['Sieg','Siege'],losses:['Niederlage','Niederlagen'],fBot:'{a} besiegte {b}',fWin:'Du hast {b} besiegt {s}',fLose:'Du hast gegen {b} verloren {s}',fDraw:'Unentschieden gegen {b} {s}'}};
@@ -410,7 +434,7 @@ eo:{snd:'Sono',sOn:'Jes',sOff:'Ne',title:'PUGO<br>HOKEJO',sub:'Unu kontraŭ unu 
 Object.assign(T,TP);
 const TM={ru:{language:'Язык',more:'Ещё'},en:{language:'Language',more:'More'},zh:{language:'语言',more:'更多'},es:{language:'Idioma',more:'Más'},de:{language:'Sprache',more:'Mehr'},fr:{language:'Langue',more:'Plus'},pt:{language:'Idioma',more:'Mais'},pl:{language:'Język',more:'Więcej'},eo:{language:'Lingvo',more:'Pli'}};
 for(const l in TM)Object.assign(T[l],TM[l]);
-const TN={uk:{snd:'Звук',sOn:'Увім.',sOff:'Вимк.',title:'МОПС<br>ХОКЕЙ',sub:'Один на один з ботами',nick:'Нік',ok:'OK',elo:'ELO',rank:'Місце',games:'Матчі',wl:'П / П',play:'Грати',board:'Таблиця лідерів',hint:'Сині ворота твої, бий у червоні. Пересувай мопса пальцем по своїй половині.<br>Рейтинг і ніки зберігаються тільки на цьому телефоні.',back:'Назад',boardT:'Таблиця',live:'оновлюється',feedH:'Останні матчі',noFeed:'Матчів ще немає.',pause:'Пауза',resume:'Продовжити',surr:'Здатися',again:'Ще матч',home:'У меню',you:'Ти',ot:'ОВЕРТАЙМ',go:'ГО!',goal:'ГОЛ!',conc:'Пропущено',win:'Перемога',lose:'Поразка',draw:'Нічия',rating:'Рейтинг',opp:'Суперник',rot:'Поверніть телефон',min2:'Щонайменше 2 символи',badNick:'Цей нік не дозволено.',botNick:'Це ім’я бота, оберіть інше.',def:'Гравець',wins:['перемога','перемоги','перемог'],losses:['поразка','поразки','поразок'],fBot:'{a} переміг {b}',fWin:'Ти переміг {b} {s}',fLose:'Ти програв {b} {s}',fDraw:'Нічия з {b} {s}',settings:'Налаштування',diff:'Складність бота',len:'Тривалість матчу',paddle:'Розмір ракетки',reset:'Скинути рейтинг',resetSure:'Точно? Натисни ще раз',resetHint:'Скидає ELO і таблицю. Ніки й налаштування лишаються.',min:'хв',dKids:'Дуже легко',dEasy:'Легко',dNormal:'Середньо',dHard:'Важко',pNorm:'Звичайна',pBig:'Велика',to5:'до 5',wSub:'Гарна гра!',lSub:'Буває. Реванш?',dSub:'Дуже рівний матч.',language:'Мова',more:'Ще'},tr:{snd:'Ses',sOn:'Açık',sOff:'Kapalı',title:'PUG<br>HOKEY',sub:'Botlara karşı bire bir',nick:'Takma ad',ok:'Tamam',elo:'ELO',rank:'Sıra',games:'Maç',wl:'G / M',play:'Oyna',board:'Liderlik tablosu',hint:'Mavi kale senin, kırmızıya şut at. Pugu parmağınla kendi yarı sahanda sürükle.<br>Puanlar ve takma adlar yalnızca bu telefonda saklanır.',back:'Geri',boardT:'Tablo',live:'canlı',feedH:'Son maçlar',noFeed:'Henüz maç yok.',pause:'Duraklat',resume:'Devam',surr:'Teslim ol',again:'Yeni maç',home:'Menü',you:'Sen',ot:'UZATMA',go:'BAŞLA!',goal:'GOL!',conc:'Yenilen gol',win:'Zafer',lose:'Yenilgi',draw:'Beraberlik',rating:'Puan',opp:'Rakip',rot:'Telefonu yatır',min2:'En az 2 karakter',badNick:'Bu takma ad kullanılamaz.',botNick:'Bu bir bot adı, başka seç.',def:'Oyuncu',wins:'galibiyet',losses:'yenilgi',fBot:'{a} {b}’yi yendi',fWin:'{b} {s} yendin',fLose:'{b}’ye {s} kaybettin',fDraw:'{b} ile berabere {s}',settings:'Ayarlar',diff:'Bot zorluğu',len:'Maç süresi',paddle:'Raket boyutu',reset:'Puanları sıfırla',resetSure:'Emin misin? Tekrar dokun',resetHint:'ELO ve tabloyu sıfırlar. Takma adlar ve ayarlar kalır.',min:'dk',dKids:'Çok kolay',dEasy:'Kolay',dNormal:'Normal',dHard:'Zor',pNorm:'Normal',pBig:'Büyük',to5:'5’e kadar',wSub:'Güzel oynadın!',lSub:'Olur. Revanş?',dSub:'Çok dengeli bir maç.',language:'Dil',more:'Daha'},ja:{snd:'サウンド',sOn:'オン',sOff:'オフ',title:'パグ<br>ホッケー',sub:'ボットと1対1',nick:'ニックネーム',ok:'OK',elo:'ELO',rank:'順位',games:'試合',wl:'勝 / 負',play:'プレイ',board:'ランキング',hint:'青いゴールはあなたのもの。赤いゴールを狙おう。指で自分の陣地のパグをドラッグ。<br>レートとニックネームはこの端末にのみ保存されます。',back:'戻る',boardT:'ランキング',live:'ライブ',feedH:'最近の試合',noFeed:'まだ試合がありません。',pause:'一時停止',resume:'再開',surr:'降参',again:'もう一戦',home:'メニュー',you:'あなた',ot:'延長',go:'スタート!',goal:'ゴール!',conc:'失点',win:'勝利',lose:'敗北',draw:'引き分け',rating:'レート',opp:'相手',rot:'端末を横向きにしてください',min2:'2文字以上',badNick:'このニックネームは使えません。',botNick:'ボットの名前です。別の名前を選んでください。',def:'プレイヤー',wins:'勝',losses:'敗',fBot:'{a}が{b}に勝利',fWin:'{b}に勝利 {s}',fLose:'{b}に敗北 {s}',fDraw:'{b}と引き分け {s}',settings:'設定',diff:'ボットの強さ',len:'試合時間',paddle:'パドルのサイズ',reset:'レートをリセット',resetSure:'本当に? もう一度タップ',resetHint:'ELOとランキングをリセットします。ニックネームと設定は残ります。',min:'分',dKids:'とても簡単',dEasy:'簡単',dNormal:'普通',dHard:'難しい',pNorm:'標準',pBig:'大きい',to5:'5点先取',wSub:'お見事!',lSub:'よくあることです。リベンジ?',dSub:'非常に接戦でした。',language:'言語',more:'その他'},ko:{snd:'소리',sOn:'켜기',sOff:'끄기',title:'퍼그<br>하키',sub:'봇과 1대1',nick:'닉네임',ok:'확인',elo:'ELO',rank:'순위',games:'경기',wl:'승 / 패',play:'시작',board:'순위표',hint:'파란 골대는 네 것, 빨간 골대를 노려. 손가락으로 내 반쪽 안에서 퍼그를 끌어.<br>점수와 닉네임은 이 휴대폰에만 저장돼.',back:'뒤로',boardT:'순위표',live:'실시간',feedH:'최근 경기',noFeed:'아직 경기가 없어요.',pause:'일시정지',resume:'계속',surr:'항복',again:'한 판 더',home:'메뉴',you:'나',ot:'연장전',go:'시작!',goal:'골!',conc:'실점',win:'승리',lose:'패배',draw:'무승부',rating:'점수',opp:'상대',rot:'휴대폰을 가로로 돌리세요',min2:'최소 2글자',badNick:'사용할 수 없는 닉네임이에요.',botNick:'봇 이름이에요. 다른 이름을 고르세요.',def:'플레이어',wins:'승',losses:'패',fBot:'{a}이(가) {b}을(를) 이겼어요',fWin:'{b}을(를) 이겼어요 {s}',fLose:'{b}에게 졌어요 {s}',fDraw:'{b}와(과) 무승부 {s}',settings:'설정',diff:'봇 난이도',len:'경기 시간',paddle:'패들 크기',reset:'점수 초기화',resetSure:'정말요? 한 번 더 누르세요',resetHint:'ELO와 순위표를 초기화해요. 닉네임과 설정은 남아요.',min:'분',dKids:'아주 쉬움',dEasy:'쉬움',dNormal:'보통',dHard:'어려움',pNorm:'보통',pBig:'크게',to5:'5점까지',wSub:'잘했어요!',lSub:'그럴 수도 있죠. 재대결?',dSub:'아주 팽팽한 경기였어요.',language:'언어',more:'더보기'},it:{snd:'Suono',sOn:'Sì',sOff:'No',title:'CARLINO<br>HOCKEY',sub:'Uno contro uno contro bot',nick:'Nome',ok:'OK',elo:'ELO',rank:'Posto',games:'Partite',wl:'V / S',play:'Gioca',board:'Classifica',hint:'La porta blu è tua, tira in quella rossa. Trascina il tuo carlino con il dito nella tua metà.<br>Punteggi e nomi restano salvati solo su questo telefono.',back:'Indietro',boardT:'Classifica',live:'in diretta',feedH:'Ultime partite',noFeed:'Nessuna partita ancora.',pause:'Pausa',resume:'Riprendi',surr:'Abbandona',again:'Rigioca',home:'Menu',you:'Tu',ot:'SUPPLEMENTARI',go:'VIA!',goal:'GOL!',conc:'Gol subito',win:'Vittoria',lose:'Sconfitta',draw:'Pareggio',rating:'Punteggio',opp:'Avversario',rot:'Gira il telefono',min2:'Almeno 2 caratteri',badNick:'Questo nome non è consentito.',botNick:'È il nome di un bot, scegline un altro.',def:'Giocatore',wins:['vittoria','vittorie'],losses:['sconfitta','sconfitte'],fBot:'{a} ha battuto {b}',fWin:'Hai battuto {b} {s}',fLose:'Hai perso con {b} {s}',fDraw:'Pareggio con {b} {s}',settings:'Impostazioni',diff:'Difficoltà bot',len:'Durata partita',paddle:'Dimensione mazza',reset:'Azzera punteggi',resetSure:'Sicuro? Tocca ancora',resetHint:'Azzera ELO e classifica. Nomi e impostazioni restano.',min:'min',dKids:'Facilissimo',dEasy:'Facile',dNormal:'Normale',dHard:'Difficile',pNorm:'Normale',pBig:'Grande',to5:'fino a 5',wSub:'Bella partita!',lSub:'Capita. Rivincita?',dSub:'Partita molto equilibrata.',language:'Lingua',more:'Altro'},id:{snd:'Suara',sOn:'Nyala',sOff:'Mati',title:'PUG<br>HOKI',sub:'Satu lawan satu melawan bot',nick:'Nama panggilan',ok:'OK',elo:'ELO',rank:'Peringkat',games:'Main',wl:'M / K',play:'Main',board:'Papan peringkat',hint:'Gawang biru milikmu, tembak ke gawang merah. Geser pug dengan jari di setengah lapanganmu.<br>Rating dan nama panggilan hanya disimpan di ponsel ini.',back:'Kembali',boardT:'Peringkat',live:'langsung',feedH:'Pertandingan terakhir',noFeed:'Belum ada pertandingan.',pause:'Jeda',resume:'Lanjut',surr:'Menyerah',again:'Main lagi',home:'Menu',you:'Kamu',ot:'PERPANJANGAN',go:'MULAI!',goal:'GOL!',conc:'Kebobolan',win:'Menang',lose:'Kalah',draw:'Seri',rating:'Rating',opp:'Lawan',rot:'Putar ponselmu',min2:'Minimal 2 karakter',badNick:'Nama panggilan ini tidak diizinkan.',botNick:'Itu nama bot, pilih yang lain.',def:'Pemain',wins:'menang',losses:'kalah',fBot:'{a} mengalahkan {b}',fWin:'Kamu mengalahkan {b} {s}',fLose:'Kamu kalah dari {b} {s}',fDraw:'Seri dengan {b} {s}',settings:'Pengaturan',diff:'Tingkat bot',len:'Durasi pertandingan',paddle:'Ukuran pemukul',reset:'Atur ulang rating',resetSure:'Yakin? Tekan lagi',resetHint:'Mengatur ulang ELO dan papan peringkat. Nama panggilan dan pengaturan tetap.',min:'mnt',dKids:'Sangat mudah',dEasy:'Mudah',dNormal:'Normal',dHard:'Sulit',pNorm:'Normal',pBig:'Besar',to5:'sampai 5',wSub:'Permainan bagus!',lSub:'Wajar. Main ulang?',dSub:'Pertandingan yang sangat seimbang.',language:'Bahasa',more:'Lainnya'},kk:{snd:'Дыбыс',sOn:'Қосу',sOff:'Өшіру',title:'МОПС<br>ХОККЕЙ',sub:'Ботқа қарсы бір-бірден',nick:'Лақап ат',ok:'OK',elo:'ELO',rank:'Орны',games:'Ойындар',wl:'Ж / Ұ',play:'Ойнау',board:'Кесте',hint:'Көк қақпа — сенікі, қызылға соққы бер. Мопсты өз жартыңда саусақпен жылжыт.<br>Рейтинг пен лақап аттар тек осы телефонда сақталады.',back:'Артқа',boardT:'Кесте',live:'тікелей',feedH:'Соңғы ойындар',noFeed:'Әзірге ойын жоқ.',pause:'Пауза',resume:'Жалғастыру',surr:'Берілу',again:'Тағы ойын',home:'Мәзір',you:'Сен',ot:'ҚОСЫМША УАҚЫТ',go:'БАС!',goal:'ГОЛ!',conc:'Өткізілген гол',win:'Жеңіс',lose:'Жеңіліс',draw:'Тең',rating:'Рейтинг',opp:'Қарсылас',rot:'Телефонды бүйірге бұрыңыз',min2:'Кемінде 2 таңба',badNick:'Бұл лақап атқа рұқсат жоқ.',botNick:'Бұл боттың аты, басқасын таңдаңыз.',def:'Ойыншы',wins:'жеңіс',losses:'жеңіліс',fBot:'{a} жеңді, {b} ұтылды',fWin:'Сен жеңдің: {b} {s}',fLose:'Сен ұтылдың: {b} {s}',fDraw:'Тең: {b} {s}',settings:'Баптаулар',diff:'Бот деңгейі',len:'Ойын ұзақтығы',paddle:'Таяқша өлшемі',reset:'Рейтингті қалпына келтіру',resetSure:'Сенімдісіз бе? Қайта басыңыз',resetHint:'ELO мен кестені тазалайды. Лақап аттар мен баптаулар қалады.',min:'мин',dKids:'Өте оңай',dEasy:'Оңай',dNormal:'Қалыпты',dHard:'Қиын',pNorm:'Қалыпты',pBig:'Үлкен',to5:'5-ке дейін',wSub:'Керемет ойнадыңыз!',lSub:'Болады. Реванш?',dSub:'Өте тең ойын болды.',language:'Тіл',more:'Тағы'},hi:{snd:'ध्वनि',sOn:'चालू',sOff:'बंद',title:'पग<br>हॉकी',sub:'बॉट के खिलाफ एक-एक',nick:'उपनाम',ok:'ठीक',elo:'ELO',rank:'स्थान',games:'मैच',wl:'जीत / हार',play:'खेलें',board:'लीडरबोर्ड',hint:'नीला गोल आपका है, लाल में शॉट मारें। अपने हिस्से में अपना पग उँगली से खींचें।<br>रेटिंग और उपनाम सिर्फ इसी फ़ोन पर सेव होते हैं।',back:'वापस',boardT:'लीडरबोर्ड',live:'लाइव',feedH:'हाल के मैच',noFeed:'अभी कोई मैच नहीं।',pause:'रोकें',resume:'जारी रखें',surr:'हार मानें',again:'फिर से खेलें',home:'मेनू',you:'आप',ot:'ओवरटाइम',go:'शुरू!',goal:'गोल!',conc:'खाया गोल',win:'जीत',lose:'हार',draw:'बराबरी',rating:'रेटिंग',opp:'प्रतिद्वंदी',rot:'फ़ोन को घुमाएँ',min2:'कम से कम 2 अक्षर',badNick:'यह उपनाम मान्य नहीं है।',botNick:'यह बॉट का नाम है, कोई और चुनें।',def:'खिलाड़ी',wins:'जीत',losses:'हार',fBot:'{a} ने {b} को हराया',fWin:'आपने {b} को हराया {s}',fLose:'आप {b} से हारे {s}',fDraw:'{b} के साथ बराबरी {s}',settings:'सेटिंग्स',diff:'बॉट की कठिनाई',len:'मैच की अवधि',paddle:'पैडल का आकार',reset:'रेटिंग रीसेट करें',resetSure:'पक्का? फिर से टैप करें',resetHint:'ELO और लीडरबोर्ड रीसेट होंगे। उपनाम और सेटिंग्स बनी रहेंगी।',min:'मिनट',dKids:'बहुत आसान',dEasy:'आसान',dNormal:'सामान्य',dHard:'कठिन',pNorm:'सामान्य',pBig:'बड़ा',to5:'5 तक',wSub:'बढ़िया खेला!',lSub:'होता है। रीमैच?',dSub:'बहुत कड़ा मुकाबला।',language:'भाषा',more:'और'}};
+const TN={uk:{snd:'Звук',sOn:'Увім.',sOff:'Вимк.',title:'МОПС<br>ХОКЕЙ',sub:'Один на один з ботами',nick:'Нік',ok:'OK',elo:'ELO',rank:'Місце',games:'Матчі',wl:'П / П',play:'Грати',board:'Таблиця лідерів',hint:'Сині ворота твої, бий у червоні. Пересувай мопса мишею або пальцем по своїй половині.<br>Рейтинг і ніки зберігаються тільки на цьому пристрої.',back:'Назад',boardT:'Таблиця',live:'оновлюється',feedH:'Останні матчі',noFeed:'Матчів ще немає.',pause:'Пауза',resume:'Продовжити',surr:'Здатися',again:'Ще матч',home:'У меню',you:'Ти',ot:'ОВЕРТАЙМ',go:'ГО!',goal:'ГОЛ!',conc:'Пропущено',win:'Перемога',lose:'Поразка',draw:'Нічия',rating:'Рейтинг',opp:'Суперник',rot:'Поверніть телефон',min2:'Щонайменше 2 символи',badNick:'Цей нік не дозволено.',botNick:'Це ім’я бота, оберіть інше.',def:'Гравець',wins:['перемога','перемоги','перемог'],losses:['поразка','поразки','поразок'],fBot:'Перемога: {a} vs {b}',fWin:'Перемога над гравцем {b} · {s}',fLose:'Поразка від гравця {b} · {s}',fDraw:'Нічия з гравцем {b} · {s}',settings:'Налаштування',diff:'Складність бота',len:'Тривалість матчу',paddle:'Розмір ракетки',reset:'Скинути рейтинг',resetSure:'Точно? Натисни ще раз',resetHint:'Скидає ELO і таблицю. Ніки й налаштування лишаються.',min:'хв',dKids:'Дуже легко',dEasy:'Легко',dNormal:'Середньо',dHard:'Важко',pNorm:'Звичайна',pBig:'Велика',to5:'до 5',wSub:'Гарна гра!',lSub:'Буває. Реванш?',dSub:'Дуже рівний матч.',language:'Мова',more:'Ще'},tr:{snd:'Ses',sOn:'Açık',sOff:'Kapalı',title:'PUG<br>HOKEY',sub:'Botlara karşı bire bir',nick:'Takma ad',ok:'Tamam',elo:'ELO',rank:'Sıra',games:'Maç',wl:'G / M',play:'Oyna',board:'Liderlik tablosu',hint:'Mavi kale senin, kırmızıya şut at. Pugu parmağınla kendi yarı sahanda sürükle.<br>Puanlar ve takma adlar yalnızca bu telefonda saklanır.',back:'Geri',boardT:'Tablo',live:'canlı',feedH:'Son maçlar',noFeed:'Henüz maç yok.',pause:'Duraklat',resume:'Devam',surr:'Teslim ol',again:'Yeni maç',home:'Menü',you:'Sen',ot:'UZATMA',go:'BAŞLA!',goal:'GOL!',conc:'Yenilen gol',win:'Zafer',lose:'Yenilgi',draw:'Beraberlik',rating:'Puan',opp:'Rakip',rot:'Telefonu yatır',min2:'En az 2 karakter',badNick:'Bu takma ad kullanılamaz.',botNick:'Bu bir bot adı, başka seç.',def:'Oyuncu',wins:'galibiyet',losses:'yenilgi',fBot:'{a} {b}’yi yendi',fWin:'{b} {s} yendin',fLose:'{b}’ye {s} kaybettin',fDraw:'{b} ile berabere {s}',settings:'Ayarlar',diff:'Bot zorluğu',len:'Maç süresi',paddle:'Raket boyutu',reset:'Puanları sıfırla',resetSure:'Emin misin? Tekrar dokun',resetHint:'ELO ve tabloyu sıfırlar. Takma adlar ve ayarlar kalır.',min:'dk',dKids:'Çok kolay',dEasy:'Kolay',dNormal:'Normal',dHard:'Zor',pNorm:'Normal',pBig:'Büyük',to5:'5’e kadar',wSub:'Güzel oynadın!',lSub:'Olur. Revanş?',dSub:'Çok dengeli bir maç.',language:'Dil',more:'Daha'},ja:{snd:'サウンド',sOn:'オン',sOff:'オフ',title:'パグ<br>ホッケー',sub:'ボットと1対1',nick:'ニックネーム',ok:'OK',elo:'ELO',rank:'順位',games:'試合',wl:'勝 / 負',play:'プレイ',board:'ランキング',hint:'青いゴールはあなたのもの。赤いゴールを狙おう。指で自分の陣地のパグをドラッグ。<br>レートとニックネームはこの端末にのみ保存されます。',back:'戻る',boardT:'ランキング',live:'ライブ',feedH:'最近の試合',noFeed:'まだ試合がありません。',pause:'一時停止',resume:'再開',surr:'降参',again:'もう一戦',home:'メニュー',you:'あなた',ot:'延長',go:'スタート!',goal:'ゴール!',conc:'失点',win:'勝利',lose:'敗北',draw:'引き分け',rating:'レート',opp:'相手',rot:'端末を横向きにしてください',min2:'2文字以上',badNick:'このニックネームは使えません。',botNick:'ボットの名前です。別の名前を選んでください。',def:'プレイヤー',wins:'勝',losses:'敗',fBot:'{a}が{b}に勝利',fWin:'{b}に勝利 {s}',fLose:'{b}に敗北 {s}',fDraw:'{b}と引き分け {s}',settings:'設定',diff:'ボットの強さ',len:'試合時間',paddle:'パドルのサイズ',reset:'レートをリセット',resetSure:'本当に? もう一度タップ',resetHint:'ELOとランキングをリセットします。ニックネームと設定は残ります。',min:'分',dKids:'とても簡単',dEasy:'簡単',dNormal:'普通',dHard:'難しい',pNorm:'標準',pBig:'大きい',to5:'5点先取',wSub:'お見事!',lSub:'よくあることです。リベンジ?',dSub:'非常に接戦でした。',language:'言語',more:'その他'},ko:{snd:'소리',sOn:'켜기',sOff:'끄기',title:'퍼그<br>하키',sub:'봇과 1대1',nick:'닉네임',ok:'확인',elo:'ELO',rank:'순위',games:'경기',wl:'승 / 패',play:'시작',board:'순위표',hint:'파란 골대는 네 것, 빨간 골대를 노려. 손가락으로 내 반쪽 안에서 퍼그를 끌어.<br>점수와 닉네임은 이 휴대폰에만 저장돼.',back:'뒤로',boardT:'순위표',live:'실시간',feedH:'최근 경기',noFeed:'아직 경기가 없어요.',pause:'일시정지',resume:'계속',surr:'항복',again:'한 판 더',home:'메뉴',you:'나',ot:'연장전',go:'시작!',goal:'골!',conc:'실점',win:'승리',lose:'패배',draw:'무승부',rating:'점수',opp:'상대',rot:'휴대폰을 가로로 돌리세요',min2:'최소 2글자',badNick:'사용할 수 없는 닉네임이에요.',botNick:'봇 이름이에요. 다른 이름을 고르세요.',def:'플레이어',wins:'승',losses:'패',fBot:'{a}이(가) {b}을(를) 이겼어요',fWin:'{b}을(를) 이겼어요 {s}',fLose:'{b}에게 졌어요 {s}',fDraw:'{b}와(과) 무승부 {s}',settings:'설정',diff:'봇 난이도',len:'경기 시간',paddle:'패들 크기',reset:'점수 초기화',resetSure:'정말요? 한 번 더 누르세요',resetHint:'ELO와 순위표를 초기화해요. 닉네임과 설정은 남아요.',min:'분',dKids:'아주 쉬움',dEasy:'쉬움',dNormal:'보통',dHard:'어려움',pNorm:'보통',pBig:'크게',to5:'5점까지',wSub:'잘했어요!',lSub:'그럴 수도 있죠. 재대결?',dSub:'아주 팽팽한 경기였어요.',language:'언어',more:'더보기'},it:{snd:'Suono',sOn:'Sì',sOff:'No',title:'CARLINO<br>HOCKEY',sub:'Uno contro uno contro bot',nick:'Nome',ok:'OK',elo:'ELO',rank:'Posto',games:'Partite',wl:'V / S',play:'Gioca',board:'Classifica',hint:'La porta blu è tua, tira in quella rossa. Trascina il tuo carlino con il dito nella tua metà.<br>Punteggi e nomi restano salvati solo su questo telefono.',back:'Indietro',boardT:'Classifica',live:'in diretta',feedH:'Ultime partite',noFeed:'Nessuna partita ancora.',pause:'Pausa',resume:'Riprendi',surr:'Abbandona',again:'Rigioca',home:'Menu',you:'Tu',ot:'SUPPLEMENTARI',go:'VIA!',goal:'GOL!',conc:'Gol subito',win:'Vittoria',lose:'Sconfitta',draw:'Pareggio',rating:'Punteggio',opp:'Avversario',rot:'Gira il telefono',min2:'Almeno 2 caratteri',badNick:'Questo nome non è consentito.',botNick:'È il nome di un bot, scegline un altro.',def:'Giocatore',wins:['vittoria','vittorie'],losses:['sconfitta','sconfitte'],fBot:'{a} ha battuto {b}',fWin:'Hai battuto {b} {s}',fLose:'Hai perso con {b} {s}',fDraw:'Pareggio con {b} {s}',settings:'Impostazioni',diff:'Difficoltà bot',len:'Durata partita',paddle:'Dimensione mazza',reset:'Azzera punteggi',resetSure:'Sicuro? Tocca ancora',resetHint:'Azzera ELO e classifica. Nomi e impostazioni restano.',min:'min',dKids:'Facilissimo',dEasy:'Facile',dNormal:'Normale',dHard:'Difficile',pNorm:'Normale',pBig:'Grande',to5:'fino a 5',wSub:'Bella partita!',lSub:'Capita. Rivincita?',dSub:'Partita molto equilibrata.',language:'Lingua',more:'Altro'},id:{snd:'Suara',sOn:'Nyala',sOff:'Mati',title:'PUG<br>HOKI',sub:'Satu lawan satu melawan bot',nick:'Nama panggilan',ok:'OK',elo:'ELO',rank:'Peringkat',games:'Main',wl:'M / K',play:'Main',board:'Papan peringkat',hint:'Gawang biru milikmu, tembak ke gawang merah. Geser pug dengan jari di setengah lapanganmu.<br>Rating dan nama panggilan hanya disimpan di ponsel ini.',back:'Kembali',boardT:'Peringkat',live:'langsung',feedH:'Pertandingan terakhir',noFeed:'Belum ada pertandingan.',pause:'Jeda',resume:'Lanjut',surr:'Menyerah',again:'Main lagi',home:'Menu',you:'Kamu',ot:'PERPANJANGAN',go:'MULAI!',goal:'GOL!',conc:'Kebobolan',win:'Menang',lose:'Kalah',draw:'Seri',rating:'Rating',opp:'Lawan',rot:'Putar ponselmu',min2:'Minimal 2 karakter',badNick:'Nama panggilan ini tidak diizinkan.',botNick:'Itu nama bot, pilih yang lain.',def:'Pemain',wins:'menang',losses:'kalah',fBot:'{a} mengalahkan {b}',fWin:'Kamu mengalahkan {b} {s}',fLose:'Kamu kalah dari {b} {s}',fDraw:'Seri dengan {b} {s}',settings:'Pengaturan',diff:'Tingkat bot',len:'Durasi pertandingan',paddle:'Ukuran pemukul',reset:'Atur ulang rating',resetSure:'Yakin? Tekan lagi',resetHint:'Mengatur ulang ELO dan papan peringkat. Nama panggilan dan pengaturan tetap.',min:'mnt',dKids:'Sangat mudah',dEasy:'Mudah',dNormal:'Normal',dHard:'Sulit',pNorm:'Normal',pBig:'Besar',to5:'sampai 5',wSub:'Permainan bagus!',lSub:'Wajar. Main ulang?',dSub:'Pertandingan yang sangat seimbang.',language:'Bahasa',more:'Lainnya'},kk:{snd:'Дыбыс',sOn:'Қосу',sOff:'Өшіру',title:'МОПС<br>ХОККЕЙ',sub:'Ботқа қарсы бір-бірден',nick:'Лақап ат',ok:'OK',elo:'ELO',rank:'Орны',games:'Ойындар',wl:'Ж / Ұ',play:'Ойнау',board:'Кесте',hint:'Көк қақпа — сенікі, қызылға соққы бер. Мопсты өз жартыңда саусақпен жылжыт.<br>Рейтинг пен лақап аттар тек осы телефонда сақталады.',back:'Артқа',boardT:'Кесте',live:'тікелей',feedH:'Соңғы ойындар',noFeed:'Әзірге ойын жоқ.',pause:'Пауза',resume:'Жалғастыру',surr:'Берілу',again:'Тағы ойын',home:'Мәзір',you:'Сен',ot:'ҚОСЫМША УАҚЫТ',go:'БАС!',goal:'ГОЛ!',conc:'Өткізілген гол',win:'Жеңіс',lose:'Жеңіліс',draw:'Тең',rating:'Рейтинг',opp:'Қарсылас',rot:'Телефонды бүйірге бұрыңыз',min2:'Кемінде 2 таңба',badNick:'Бұл лақап атқа рұқсат жоқ.',botNick:'Бұл боттың аты, басқасын таңдаңыз.',def:'Ойыншы',wins:'жеңіс',losses:'жеңіліс',fBot:'{a} жеңді, {b} ұтылды',fWin:'Сен жеңдің: {b} {s}',fLose:'Сен ұтылдың: {b} {s}',fDraw:'Тең: {b} {s}',settings:'Баптаулар',diff:'Бот деңгейі',len:'Ойын ұзақтығы',paddle:'Таяқша өлшемі',reset:'Рейтингті қалпына келтіру',resetSure:'Сенімдісіз бе? Қайта басыңыз',resetHint:'ELO мен кестені тазалайды. Лақап аттар мен баптаулар қалады.',min:'мин',dKids:'Өте оңай',dEasy:'Оңай',dNormal:'Қалыпты',dHard:'Қиын',pNorm:'Қалыпты',pBig:'Үлкен',to5:'5-ке дейін',wSub:'Керемет ойнадыңыз!',lSub:'Болады. Реванш?',dSub:'Өте тең ойын болды.',language:'Тіл',more:'Тағы'},hi:{snd:'ध्वनि',sOn:'चालू',sOff:'बंद',title:'पग<br>हॉकी',sub:'बॉट के खिलाफ एक-एक',nick:'उपनाम',ok:'ठीक',elo:'ELO',rank:'स्थान',games:'मैच',wl:'जीत / हार',play:'खेलें',board:'लीडरबोर्ड',hint:'नीला गोल आपका है, लाल में शॉट मारें। अपने हिस्से में अपना पग उँगली से खींचें।<br>रेटिंग और उपनाम सिर्फ इसी फ़ोन पर सेव होते हैं।',back:'वापस',boardT:'लीडरबोर्ड',live:'लाइव',feedH:'हाल के मैच',noFeed:'अभी कोई मैच नहीं।',pause:'रोकें',resume:'जारी रखें',surr:'हार मानें',again:'फिर से खेलें',home:'मेनू',you:'आप',ot:'ओवरटाइम',go:'शुरू!',goal:'गोल!',conc:'खाया गोल',win:'जीत',lose:'हार',draw:'बराबरी',rating:'रेटिंग',opp:'प्रतिद्वंदी',rot:'फ़ोन को घुमाएँ',min2:'कम से कम 2 अक्षर',badNick:'यह उपनाम मान्य नहीं है।',botNick:'यह बॉट का नाम है, कोई और चुनें।',def:'खिलाड़ी',wins:'जीत',losses:'हार',fBot:'{a} ने {b} को हराया',fWin:'आपने {b} को हराया {s}',fLose:'आप {b} से हारे {s}',fDraw:'{b} के साथ बराबरी {s}',settings:'सेटिंग्स',diff:'बॉट की कठिनाई',len:'मैच की अवधि',paddle:'पैडल का आकार',reset:'रेटिंग रीसेट करें',resetSure:'पक्का? फिर से टैप करें',resetHint:'ELO और लीडरबोर्ड रीसेट होंगे। उपनाम और सेटिंग्स बनी रहेंगी।',min:'मिनट',dKids:'बहुत आसान',dEasy:'आसान',dNormal:'सामान्य',dHard:'कठिन',pNorm:'सामान्य',pBig:'बड़ा',to5:'5 तक',wSub:'बढ़िया खेला!',lSub:'होता है। रीमैच?',dSub:'बहुत कड़ा मुकाबला।',language:'भाषा',more:'और'}};
 Object.assign(T,TN);
 const TA={ru:{snd:'Звук',sOn:'Вкл',sOff:'Выкл',to5:'до 5',wSub:'Красиво сыграно!',lSub:'Бывает. Реванш?',dSub:'Очень ровный матч.'},en:{snd:'Sound',sOn:'On',sOff:'Off',to5:'first to 5',wSub:'Nicely played!',lSub:'It happens. Rematch?',dSub:'A very close match.'},zh:{snd:'声音',sOn:'开',sOff:'关',to5:'先到5球',wSub:'打得漂亮！',lSub:'下次再战？',dSub:'非常胶着的比赛。'},es:{snd:'Sonido',sOn:'Sí',sOff:'No',to5:'hasta 5',wSub:'¡Bien jugado!',lSub:'Pasa. ¿Revancha?',dSub:'Un partido muy igualado.'},de:{snd:'Ton',sOn:'An',sOff:'Aus',to5:'bis 5',wSub:'Schön gespielt!',lSub:'Kann passieren. Revanche?',dSub:'Ein sehr knappes Spiel.'}};
 for(const l in TA)Object.assign(T[l],TA[l]);
@@ -598,8 +622,8 @@ en:{
 };
 for(const l in T130)Object.assign(T[l],T130[l]);
 Object.assign(T.ru,{f1:'Окно поиска больше не висит поверх матча',f2:'«Отмена» после матча больше не оставляет на застывшем поле',f3:'«Реванш» после испытания дня снова запускает нужный режим',f4:'Исправлены сдача, ссылки-приглашения и другие мелочи'});
-Object.assign(T.ru,{termsL:'Соглашение',termsOk:'Принимаю',termsClose:'Закрыть'});
-Object.assign(T.en,{termsL:'Terms',termsOk:'Accept',termsClose:'Close'});
+Object.assign(T.ru,{termsL:'Соглашение',termsOk:'Принимаю',termsClose:'Закрыть',soon:'Скоро'});
+Object.assign(T.en,{termsL:'Terms',termsOk:'Accept',termsClose:'Close',soon:'Soon'});
 Object.assign(T.en,{f1:'The search window no longer covers the match',f2:'Cancelling after a match no longer leaves a frozen rink',f3:'Rematch after a daily challenge starts the right mode',f4:'Fixed surrender, invite links and other small issues'});
 
 
@@ -630,12 +654,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ELO0=1000,ELO_MIN=100,K_BOT=10,SEEDS=[800,1000,1200,1400,1600,1800];
 const kOf=o=>o.g<10?40:o.g<40?24:16;
 const mk=e=>({e,g:0,w:0,l:0,t:0,d:0});
-const mkBot=i=>({...mk(SEEDS[i]),k:i,tr:SEEDS[i]});
+const mkBot=i=>({...mk(SEEDS[i]),id:i,k:i,tr:SEEDS[i]});
 let NEW_PLAYER=true;try{NEW_PLAYER=!localStorage.getItem('mopsHockey.v1')}catch(e){}
 let DB=null;try{DB=JSON.parse(localStorage.getItem('mopsHockey.v1'))}catch(e){}
 if(!DB||!DB.me||!DB.bots)DB={me:mk(ELO0),bots:SEEDS.map((_,i)=>mkBot(i)),v:2};
 if(DB.v!==2){DB.bots.forEach((o,i)=>{o.e=SEEDS[i];o.d=0});DB.v=2} // версия 2: старый дрейф ботов сбрасываем к базовым рейтингам
-DB.bots.forEach((o,i)=>{if(o.k==null)o.k=i;if(o.tr==null)o.tr=SEEDS[i]});
+DB.bots.forEach((o,i)=>{if(o.id==null)o.id=i;if(o.tr==null)o.tr=SEEDS[i]});
+// Закрепляем постоянные уникальные имена за ботами (без перетасовки по позиции рейтинга)
+const usedBotK=new Set();
+DB.bots.forEach((o,i)=>{if(o.k==null||usedBotK.has(o.k)||!NAMES.ru[o.k]){o.k=NAMES.ru.findIndex((_,idx)=>!usedBotK.has(idx));if(o.k<0)o.k=i}usedBotK.add(o.k)});
 const needPass=s=>{const t=String(s).toLowerCase(),raw=t.replace(/[^а-яёa-z]/g,''),ru=[...t].map(c=>LAT[c]||c).join('').replace(/[^а-яё]/g,''),re=/мопстопс|mopstops|создател|creator|админ|admin|разработчик|владелец|owner/;return re.test(raw)||re.test(ru);};
 DB.me.n=(DB.me.n&&!bad(DB.me.n))?clean(DB.me.n):'';
 if(DB.me.n&&needPass(DB.me.n)&&!DB.me.auth)DB.me.n='';
@@ -659,8 +686,9 @@ function rate(a,b,s,K){
   if(s===1){a.w++;b.l++}else if(s===0){a.l++;b.w++}else{a.t++;b.t++}
   return d;
 }
-const feedName=(k,i,old)=>k!=null?NAMES[L][k]:(old??nm(i)); // k — слот имени бота, переводится текущим языком
-const feedText=f=>f.k==='bw'?tx('fBot',{a:feedName(f.ak,f.a,f.an),b:feedName(f.bk,f.b,f.bn),s:f.s}):tx({w:'fWin',l:'fLose',d:'fDraw'}[f.k],{b:feedName(f.bk,f.b,f.bn),s:f.s});
+const botById=id=>id!=null?DB.bots.find(o=>o.id===id):null;
+const feedName=(k,i,old,id)=>{const bo=botById(id);if(bo&&NAMES[L][bo.k])return NAMES[L][bo.k];if(k!=null&&NAMES[L][k])return NAMES[L][k];return old??(i!=null&&DB.bots[i]?nm(i):tx('def'))};
+const feedText=f=>f.k==='bw'?tx('fBot',{a:feedName(f.ak,f.a,f.an,f.aid),b:feedName(f.bk,f.b,f.bn,f.bid),s:f.s}):tx({w:'fWin',l:'fLose',d:'fDraw'}[f.k],{b:feedName(f.bk,f.b,f.bn,f.bid),s:f.s});
 // Бот против бота: исход по их настоящей силе (tr), рейтинги меняются медленно (K_BOT).
 function botGame(){
   const idx=DB.bots.map((_,i)=>i).filter(i=>DB.bots[i]!==curBot&&(i!==lastBotIdx||$('end').classList.contains('hid')));
@@ -671,15 +699,15 @@ function botGame(){
   const sa=Math.random()<1/(1+10**((b.tr-a.tr)/400))?1:0;
   rate(a,b,sa,K_BOT);
   const w=sa?ia:ib,l=sa?ib:ia;
-  FEED.unshift({k:'bw',a:w,b:l,ak:DB.bots[w].k,bk:DB.bots[l].k});
-  reroll(ia);FEED=FEED.slice(0,8);save();
+  FEED.unshift({k:'bw',aid:DB.bots[w].id,bid:DB.bots[l].id,ak:DB.bots[w].k,bk:DB.bots[l].k,an:NAMES[L][DB.bots[w].k],bn:NAMES[L][DB.bots[l].k]});
+  FEED=FEED.slice(0,8);save();
 }
 function simBots(){
   if(!document.hidden)botGame();
   setTimeout(simBots,6000+Math.random()*5000);
 }
 const TOP=['ru','en','zh','es','fr'];
-const langBtns=(keys,more)=>keys.map(k=>`<button data-l="${k}" class="${k===L?'on':''}">${LANGS[k]}</button>`).join('')+(more?`<button data-more="1">${tx('more')}</button>`:'');
+const langBtns=(keys,more)=>keys.map(k=>`<button data-l="${k}" lang="${k}" class="${k===L?'on':''}">${LANGS[k]}</button>`).join('')+(more?`<button data-more="1">${tx('more')}</button>`:'');
 function applyLang(){
   document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
   document.title=tx('title').replace(/<br>/g,' ');
@@ -688,14 +716,14 @@ function applyLang(){
   $('nick').value=DB.me.n;
   renderMenu();
   spanify(document.querySelector('#menu h1'));
-  $('onT').textContent=tx('online');$('verN').textContent='v'+APP_VER;renderSrv();renderDaily();
+  $('onT').textContent=tx('online');$('verN').textContent='v'+APP_VER;renderSets();renderSrv();renderDaily();
 }
 $('langs').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.more)return showSets();const typed=$('nick').value;L=b.dataset.l;try{localStorage.setItem('mopsHockey.lang',L)}catch(e){}
   applyLang();$('nick').value=typed;
 };
-function reroll(i){const used=DB.bots.filter((_,j)=>j!==i).map(o=>o.k);const free=NAMES.ru.map((_,k)=>k).filter(k=>!used.includes(k));DB.bots[i].k=free[Math.floor(Math.random()*free.length)];save()}
+function reroll(){} // отключено: у каждого бота постоянный id и закреплённое имя
 function renderMenu(){
   const r=[DB.me,...DB.bots].sort((a,b)=>b.e-a.e);
   $('sElo').textContent=DB.me.e;$('sRank').textContent='#'+(r.indexOf(DB.me)+1);
@@ -801,7 +829,7 @@ function rpStop(){
 }
 function startMatch(i,isRematch){
   NET.last=false;NET.isPrivate=false;DAILY.on=false;fullscreen();ZEN=false;EM.length=0;setOnline(false);
-  DAILY.last=false;if(!isRematch)reroll(i);lastBotIdx=i;curIdx=i;curBot=DB.bots[i];opp=curBot;
+  DAILY.last=false;lastBotIdx=i;curIdx=i;curBot=DB.bots[i];opp=curBot;
   bd.sk=clamp((opp.tr-600)/1400*DIFF[SET.d].k,.02,1);bd.maxSp=380+1200*bd.sk;bd.tt=0;bd.err=0;
   rpReset();score={p:0,b:0};ot=false;matchLeft=SET.m;stk=0;stl=0;paused=false;deciding=false;shakeT=0;lastSc='';
   const PD=SET.big?42:34;Object.assign(pl,{x:130,y:H/2,tx:130,ty:H/2,r:PD,minX:PD+4,maxX:W/2-PD-4});
@@ -941,7 +969,7 @@ function finish(forfeit){
   phase='over';paused=false;ovT=0;shakeT=0;$('ov').style.opacity=0;
   const res=(forfeit||score.p<score.b)?0:score.p>score.b?1:.5;
   const before=DB.me.e,oppE=b.e;const diff=rate(DB.me,b,res,kOf(DB.me));
-  FEED.unshift({k:res===1?'w':res===0?'l':'d',b:i,bk:b.k,s:score.p+' : '+score.b});FEED=FEED.slice(0,8);
+  FEED.unshift({k:res===1?'w':res===0?'l':'d',bid:b.id,bk:b.k,bn:NAMES[L][b.k],s:score.p+' : '+score.b});FEED=FEED.slice(0,8);
   curBot=null;save();
   const show=()=>showEnd(res,before,DB.me.e,diff,oppE,i);
   if(!forfeit&&RP.best)RP.tm=setTimeout(()=>rpPlay(show),450);else RP.tm=setTimeout(show,700);
@@ -986,7 +1014,7 @@ function spanify(el){
     if(L==='ar')return s.split(/(\s+)/).filter(Boolean); // арабская вязь: анимируем слова целиком
     try{return[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s)].map(x=>x.segment)}catch(e){return[...s]}
   };
-  el.innerHTML=el.innerHTML.split('<br>').map(p=>seg(p).map((c,i)=>`<i style="animation-delay:${(i*.05).toFixed(2)}s">${c===' '?'&nbsp;':c}</i>`).join('')).join('<br>')
+  el.innerHTML=el.innerHTML.split('<br>').map(p=>seg(p).map((c,i)=>`<i style="animation-delay:${Math.min(i*.025,.25).toFixed(3)}s">${c===' '?'&nbsp;':c}</i>`).join('')).join('<br>')
 }
 function showEnd(res,before,after,diff,oppE,i){
   const rb=$('rematch');if(rb){rb.disabled=false;rb.classList.remove('hid');rb.textContent=tx('rematch')}
@@ -1122,7 +1150,7 @@ $('home').onclick=()=>{$('end').classList.add('hid');showMenu()};
 $('toSets').onclick=showSets;
 $('setLangs').onclick=e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem('mopsHockey.lang',L)}catch(e){}applyLang()};
 $('backS').onclick=showMenu;
-$('sets').onclick=e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentNode.dataset.s,v=b.dataset.v;SET[k]=k==='d'?v:+v;saveSet();renderSets()};
+document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentNode.dataset.s,v=b.dataset.v;if(!k)return;SET[k]=k==='d'?v:+v;saveSet();renderSets()});
 $('reset').onclick=()=>{if(!resetArmed){resetArmed=true;$('reset').textContent=tx('resetSure');setTimeout(()=>{if(resetArmed){resetArmed=false;$('reset').textContent=tx('reset')}},3000);return}resetAll()};
 
 // ===== Онлайн v1.1.1 (протокол 1) =====
@@ -1405,8 +1433,16 @@ document.addEventListener('pointerdown',e=>{if(!$('emoBar').classList.contains('
 // --- Статус сервера на кнопке «Онлайн» (GET /api/stats; без ответа — значок просто скрыт) ---
 const SRV={ok:false,n:0,t:0,timer:0};
 function renderSrv(){
-  const s=$('onS');if(!s)return;
-  if(!SRV.ok){s.classList.add('hid');return}
+  const s=$('onS'),btn=$('toOnline'),dot=s?.querySelector('.dot');if(!s||!btn)return;
+  if(!SRV.ok){
+    btn.classList.add('soon');
+    if(dot)dot.classList.add('off');
+    $('onN').textContent=tx('soon');
+    s.classList.remove('hid');
+    return;
+  }
+  btn.classList.remove('soon');
+  if(dot)dot.classList.remove('off');
   $('onN').textContent=SRV.n>0?tx('onl',{n:SRV.n}):tx('onl0');
   s.classList.remove('hid');
 }
